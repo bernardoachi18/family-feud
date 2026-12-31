@@ -156,7 +156,7 @@ td,th{font-weight:400;padding:6px;border-bottom:2px solid #2a4bb0;text-align:end
 <link rel="preload" as="image" href="../host-medio.webp">
 <script src="preguntas.js"></script>
 <div id="app"></div><div id="big" aria-live="assertive"></div>
-<dialog id="dlg"></dialog><input type="file" id="card" accept="image/*" aria-label="Foto de la tarjeta" hidden><input type="file" id="afile" accept="audio/*,.mp3,.m4a,.wav" aria-label="Audio propio" hidden><input type="file" id="tfile" accept="image/*" aria-label="Imagen del título" hidden>
+<dialog id="dlg"></dialog><input type="file" id="card" accept="image/*" aria-label="Foto de la tarjeta" hidden><input type="file" id="mfile" accept="audio/*,.mp3,.m4a,.wav" aria-label="Canción propia" hidden><input type="file" id="afile" accept="audio/*,.mp3,.m4a,.wav" aria-label="Audio propio" hidden><input type="file" id="tfile" accept="image/*" aria-label="Imagen del título" hidden>
 <script>
 {
 const $=i=>document.getElementById(i),KEY='feud-ecuador-1';
@@ -165,7 +165,7 @@ const slot=()=>({t:'',p:null,on:false,c:false});
 const face0=()=>({who:null,turn:0,res:[null,null],k:0,win:null,skip:false});
 const round=()=>({fo:face0(),p:0,step:'intro',look:false,q:'',n:6,s:Array.from({length:6},slot),ctl:null,x:0,won:null});
 const MULT=[1,2,2];
-const fresh=o=>({f5:Array(5).fill(null),mc:o?.mc??true,show:o?.show||'Family Feud Ecuador',fs:-1,cnt:o?.cnt||[3,3],pn:o?.pn||[[],[]],names:o?.names||['Equipo A','Equipo B'],mult:[...MULT],fm:3,secs:o?.secs||15,mute:!!o?.mute,
+const fresh=o=>({f5:Array(5).fill(null),mc:o?.mc??true,show:o?.show||'Family Feud Ecuador',fs:-1,cnt:o?.cnt||[3,3],pn:o?.pn||[[],[]],names:o?.names||['Equipo A','Equipo B'],mult:[...MULT],fm:3,secs:o?.secs||15,mute:!!o?.mute,quiet:!!o?.quiet,from:o?.from||0,
   view:-1,rounds:MULT.map(round),fast:[0,1].map(()=>Array.from({length:5},()=>({t:'',p:null,on:false,d:false})))});
 let S,past=[],note='',typed=null,clock=0,left=0,hold=0,flip=-1,late=false,seen='',busy=false,want=0;
 let pic='';try{pic=localStorage.getItem(KEY+'-titulo')||''}catch{}
@@ -218,6 +218,27 @@ function honk(){const t=ac.currentTime,g=ac.createGain(),l=ac.createBiquadFilter
 // audios propios, guardados solo en este dispositivo
 const own={},bufs={};for(const k of['no','ok'])try{own[k]=localStorage.getItem(KEY+'-son-'+k)||''}catch{}
 async function play(k){try{const b=bufs[k]??=await ac.decodeAudioData(await(await fetch(own[k])).arrayBuffer()),n=ac.createBufferSource(),g=ac.createGain(),d=Math.min(b.duration,4);g.gain.setValueAtTime(1,ac.currentTime+d-.05);g.gain.linearRampToValueAtTime(0,ac.currentTime+d);n.buffer=b;n.connect(g).connect(ac.destination);n.start();n.stop(ac.currentTime+d)}catch{k==='ok'?bell():honk()}}
+// redoble, platillo y remate; no llevan melodía, así que van con cualquier canción
+let hiss=null;
+function hit(t,l,g,hp,out){hiss??=(()=>{const b=ac.createBuffer(1,ac.sampleRate*1.6,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b})();const n=ac.createBufferSource(),f=ac.createBiquadFilter(),a=ac.createGain();n.buffer=hiss;f.type='highpass';f.frequency.value=hp;a.gain.setValueAtTime(g,t);a.gain.exponentialRampToValueAtTime(.001,t+l);n.connect(f).connect(a).connect(out);n.start(t);n.stop(t+l)}
+function thump(t,g,out){const o=ac.createOscillator(),a=ac.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(46,t+.14);a.gain.setValueAtTime(g,t);a.gain.exponentialRampToValueAtTime(.001,t+.35);o.connect(a).connect(out);o.start(t);o.stop(t+.4)}
+function roll(t,l,out){for(let x=0;x<l;x+=.045)hit(t+x,.05,.08+.24*x/l,1300,out)}
+function crash(t,out){hit(t,1.5,.34,5200,out);hit(t,.16,.3,1200,out);thump(t,.8,out)}
+let song=null,mine=null;
+const box=()=>new Promise((y,n)=>{const q=indexedDB.open(KEY,1);q.onupgradeneeded=()=>q.result.createObjectStore('m');q.onsuccess=()=>y(q.result);q.onerror=()=>n(q.error)});
+const store=(mode,f)=>box().then(d=>new Promise((y,n)=>{const t=d.transaction('m',mode),q=f(t.objectStore('m'));t.oncomplete=()=>{d.close();y(q.result)};t.onerror=()=>{d.close();n(t.error)}}));
+try{store('readonly',o=>o.get('song')).then(b=>{if(b)mine=b}).catch(()=>{})}catch{}
+// Un solo reproductor: el iPad lo deja sonar siempre después del primer toque
+let deckA=null,deckG=null;
+function loadSong(){if(!mine)return;if(!deckA){deckA=new Audio();deckG=ac.createGain();ac.createMediaElementSource(deckA).connect(deckG).connect(ac.destination)}if(deckA.of!==mine){if(deckA.src)URL.revokeObjectURL(deckA.src);deckA.src=URL.createObjectURL(mine);deckA.of=mine}}
+// long: entrada grande (30 s); si no, una cortina de 9 s
+function music(long){hushMusic(0);if(S.mute||S.quiet)return;try{ac=ac||new AudioContext();ac.resume();const t=ac.currentTime+.05,l=long?1.1:.6,bus=ac.createGain();bus.gain.value=.8;bus.connect(ac.destination);roll(t,l,bus);crash(t+l,bus);
+  if(!mine){if(long){thump(t+l+.35,.6,bus);crash(t+l+.7,bus)}return}
+  loadSong();const me=song={bus};deckA.currentTime=S.from||0;deckA.playbackRate=1.06;deckG.gain.cancelScheduledValues(0);deckG.gain.setValueAtTime(0,ac.currentTime);deckG.gain.setValueAtTime(.12,t);deckG.gain.setValueAtTime(.9,t+l);
+  deckA.play().catch(()=>{});me.t=setTimeout(()=>song===me&&hushMusic(700,true),long?30000:9000)}catch{}}
+// end: cierra con redoble y platillo; si no, solo baja el volumen
+function hushMusic(ms=500,end){const m=song;song=null;if(!m)return;clearTimeout(m.t);const n=ac.currentTime;deckG.gain.cancelScheduledValues(0);if(!ms){m.bus.disconnect();deckA.pause();return}
+  deckG.gain.setValueAtTime(.9,n);if(end){roll(n,ms/1000,m.bus);crash(n+ms/1000,m.bus);crash(n+ms/1000+.3,m.bus)}deckG.gain.linearRampToValueAtTime(0,n+ms/1000);setTimeout(()=>{if(!song)deckA.pause()},ms+60)}
 function snd(k){if(S.mute)return;try{ac=ac||new AudioContext();ac.resume();if(own[k]){play(k)}else if(k==='ok')bell();else if(k==='no')honk();else if(k==='tick')tone(1000,0,.09,'square',.12);else if(k==='time'){tone(440,0,.25,'square',.2);tone(330,.27,.45,'square',.2)}else if(k==='go')[392,523,784].forEach((f,i)=>tone(f,i*.08,.35,'triangle',.3));else if(k==='rob')[330,392,494,659].forEach((f,i)=>tone(f,i*.09,.4,'sawtooth',.14));else[523,659,784,1046].forEach((f,i)=>tone(f,i*.12,.5,'triangle',.35))}catch{}}
 // Al cerrarse un anuncio se ignoran los toques un instante, para que no caigan en lo que queda debajo
 let bt,lock=0;
@@ -229,7 +250,7 @@ function splash(cls,h,p,ms,k){const b=$('big');b.innerHTML=`${k==='rob'&&S.mc?'<
 let after=null;
 // El anfitrión habla y espera a que toquen el botón
 function inter(h,lines,label,next,must){if(!S.mc&&!must)return;clearTimeout(bt);after=next||null;const b=$('big');b.innerHTML=`${S.mc?'<img src="../host-medio.webp" alt="">':''}<div class="says"><h2>${esc(h)}</h2>${lines.length>1?`<ul>${lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:`<p>${esc(lines[0])}</p>`}${label===null?'':`<button id="go" class="go1">${label||'Continuar'}</button>`}</div>`;b.className='go inter';$('go')?.focus({preventScroll:true})}
-function explain(v){snd('go');const duel=S.pn[0][v%S.cnt[0]]||S.pn[1][v%S.cnt[1]]?`Al buzzer: ${pname(0,v)} contra ${pname(1,v)}.`:`Al buzzer va el jugador ${v+1} de cada equipo.`;
+function explain(v){if(!song)music(false);const duel=S.pn[0][v%S.cnt[0]]||S.pn[1][v%S.cnt[1]]?`Al buzzer: ${pname(0,v)} contra ${pname(1,v)}.`:`Al buzzer va el jugador ${v+1} de cada equipo.`;
   if(v===0)inter('Ronda 1',[duel,'El que diga la respuesta más alta manda: su equipo juega o pasa.','Con tres X se van a la verga y el otro equipo les roba.']);
   else if(v===1)inter('Ronda 2',[duel,'La misma huevada que la ronda 1.','¡Pero aquí vale el doble, así que despierten, carajo!']);
   else if(v===2)inter('Ronda 3',[duel,'También vale el doble, no sean pendejos.','Es la última con buzzer. ¡Pónganle huevos!']);
@@ -381,9 +402,9 @@ function askFast(t,i){const s=S.fast[t][i],c=S.f5[i];
 function settings(){
   sheet(`<h2>Ajustes</h2><label>Nombre del show<input id="sh" maxlength="24" value="${esc(S.show)}"></label><div class="bar" style="margin:0 0 12px"><button type="button" id="tp" data-a="titlepic">${pic?'Cambiar imagen del título':'Usar una imagen como título'}</button>${pic?'<button type="button" id="tq" data-a="nopic">Quitar imagen</button>':''}</div><p id="tm" role="status" hidden></p><label>Equipo 1<input id="n0" maxlength="24" value="${esc(S.names[0])}"></label><label>Equipo 2<input id="n1" maxlength="24" value="${esc(S.names[1])}"></label>
   <label>Segundos del cronómetro<input id="sc" type="number" min="3" max="120" required value="${S.secs}"></label>
-  <label>Mostrar al anfitrión<select id="mc"><option value="1">Sí</option><option value="" ${S.mc?'':'selected'}>No</option></select></label><div class="sons"><b>Preguntas</b><div><span id="uq">Usadas: ${used.r.length} de ${BANK.rondas.length} en rondas y ${used.f.length} de ${BANK.rapido.length} juegos de Dinero rápido</span><button type="button" data-a="reuse">Volver a usar todas</button></div></div><div class="sons"><b>Sonidos</b>${[['no','X y respuesta incorrecta'],['ok','Respuesta correcta']].map(([k,l])=>`<div><span>${l}</span><button type="button" data-a="hear" data-i="${k}">Oír</button><button type="button" data-a="mine" data-i="${k}">${own[k]?'Cambiar audio':'Usar mi audio'}</button>${own[k]?`<button type="button" data-a="unmine" data-i="${k}">Quitar</button>`:''}</div>`).join('')}<p id="sm" class="tip" role="status"></p></div><label>Sonido<select id="mu"><option value="">Activado</option><option value="1" ${S.mute?'selected':''}>Silenciado</option></select></label>
+  <label>Mostrar al anfitrión<select id="mc"><option value="1">Sí</option><option value="" ${S.mc?'':'selected'}>No</option></select></label><div class="sons"><b>Preguntas</b><div><span id="uq">Usadas: ${used.r.length} de ${BANK.rondas.length} en rondas y ${used.f.length} de ${BANK.rapido.length} juegos de Dinero rápido</span><button type="button" data-a="reuse">Volver a usar todas</button></div></div><div class="sons"><b>Sonidos</b>${[['no','X y respuesta incorrecta'],['ok','Respuesta correcta']].map(([k,l])=>`<div><span>${l}</span><button type="button" data-a="hear" data-i="${k}">Oír</button><button type="button" data-a="mine" data-i="${k}">${own[k]?'Cambiar audio':'Usar mi audio'}</button>${own[k]?`<button type="button" data-a="unmine" data-i="${k}">Quitar</button>`:''}</div>`).join('')}<div><span>Canción del show</span><button type="button" data-a="song">Oír o parar</button><button type="button" id="sf" data-a="songfile">Usar mi canción</button>${mine?'<button type="button" id="sx" data-a="nosong">Quitar</button>':''}</div><label>Empezar la canción en el segundo<input id="mf" type="number" inputmode="numeric" min="0" max="900" value="${S.from||0}"></label><p id="sm" class="tip" role="status"></p></div><label>Poner música<select id="qt"><option value="">Sí</option><option value="1" ${S.quiet?'selected':''}>No</option></select></label><label>Sonido<select id="mu"><option value="">Activado</option><option value="1" ${S.mute?'selected':''}>Silenciado</option></select></label>
   <div class="bar"><button type="button" data-a="full">Pantalla completa</button><button type="button" data-a="new">Nueva partida</button><button class="main">Guardar</button></div>`,()=>act(readSet))}
-function readSet(){S.mc=!!val('mc');S.show=val('sh')||'Family Feud Ecuador';S.names=[val('n0')||'Equipo A',val('n1')||'Equipo B'];S.secs=Math.min(120,Math.max(3,+val('sc')||15));S.mute=!!val('mu')}
+function readSet(){S.mc=!!val('mc');S.show=val('sh')||'Family Feud Ecuador';S.names=[val('n0')||'Equipo A',val('n1')||'Equipo B'];S.secs=Math.min(120,Math.max(3,+val('sc')||15));S.mute=!!val('mu');S.quiet=!!val('qt');S.from=Math.max(0,+val('mf')||0);if(S.quiet)hushMusic()}
 function help(){sheet(`<h2>Cómo se juega</h2><ol><li>Una persona es anfitrión. El resto forma dos equipos; el capitán es el jugador 1 y los demás se numeran.</li><li>Cara a cara: en la ronda 1 van al buzzer los jugadores 1, en la 2 los jugadores 2 y en la 3 los jugadores 3.</li><li>La app saca la pregunta. El anfitrión la lee, escribe lo que dice cada jugador y la app revisa si está en el tablero.</li><li>Quien da la respuesta número 1 elige si su equipo juega o pasa. Si no fue la número 1, el rival puede intentar una más alta. Si nadie acierta, prueban los siguientes jugadores.</li><li>El equipo que juega responde en orden y sin ayudarse. Una respuesta que no está, o tardar demasiado, es una X.</li><li>Con tres X, el otro equipo se pone de acuerdo y da una respuesta para robar. Si está en la tarjeta, se lleva los puntos; si no, los conserva quien jugaba.</li><li>Toca el reloj para dar tiempo al jugador. El anfitrión decide si marca la X. Si el turno no va con quien debe, toca el número del jugador.</li><li>Ronda 1: puntos normales. Rondas 2 y 3: dobles.</li><li>Dinero rápido: cinco preguntas a puntos triples. En la primera empieza el equipo con menos puntos y luego se alternan. Un solo intento por equipo, sin repetir la respuesta del otro. Si no está en la tarjeta, vale 0.</li><li>Gana el equipo con más puntos.</li></ol><p>Las preguntas mezclan cultura ecuatoriana (75%) y cultura general (25%). Los puntos son estimados: no salen de una encuesta real a cien personas.</p><div class="bar"><button type="button" class="main" data-a="close">Cerrar</button></div>`,null)}
 
 const over=()=>S.view>=0&&S.view<S.rounds.length&&S.rounds[S.view].won!==null&&!hold;
@@ -392,12 +413,12 @@ function scores(){const R=S.rounds.length,row=(l,a,b,i)=>`<tr class="${i===S.vie
 function stop(){clearInterval(clock);clock=0;late=false}
 const A={
   undo(){if(!past.length)return;stop();unhold();clearTimeout(st);hush();S=JSON.parse(past.pop());note='';save();draw()},
-  tab(d){stop();unhold();if($('dlg').open)$('dlg').close();act(()=>S.view=+d.i);if(S.view===S.rounds.length+1&&total(0)!==total(1))snd('win')},
+  tab(d){stop();unhold();if($('dlg').open)$('dlg').close();act(()=>S.view=+d.i);if(S.view===S.rounds.length+1&&total(0)!==total(1)){snd('win');setTimeout(()=>S.view===S.rounds.length+1&&music(true),700)}},
   onward(){const go=over();$('dlg').close();if(go)A.adv({i:S.view+1})},
   adv(d){const v=+d.i,R=S.rounds.length;if(v<=R){A.tab(d);explain(v)}else if(S.mc)inter('Y el resultado es…',['Alguien se va a ir llorando a la casa.'],'¡Revelar!',()=>A.tab(d));else A.tab(d)},
-  play(){const nu=!inGame();act(()=>{const i=S.rounds.findIndex(r=>r.won===null);S.view=i<0?S.rounds.length:i});if(nu){snd('go');inter('¡Bienvenidos, cabrones!',[S.names.join(' contra ')],'Continuar',()=>explain(0))}},
-  begin(){act(()=>S.rounds[S.view].step='board')},score:scores,
-  fs(d){stop();act(()=>S.fs=+d.i)},ans(d){S.fast[d.t][d.i].d?askAns(+d.t,+d.i):$('sy')?.focus()},blank(d){$('dlg').close();stop();act(()=>S.fast[d.t][d.i]={t:'',p:null,on:false,d:true})},
+  play(){const nu=!inGame();act(()=>{const i=S.rounds.findIndex(r=>r.won===null);S.view=i<0?S.rounds.length:i});if(nu){music(true);inter('¡Bienvenidos, cabrones!',[S.names.join(' contra ')],'Continuar',()=>explain(0))}},
+  begin(){hushMusic();act(()=>S.rounds[S.view].step='board')},score:scores,
+  fs(d){hushMusic();stop();act(()=>S.fs=+d.i)},ans(d){S.fast[d.t][d.i].d?askAns(+d.t,+d.i):$('sy')?.focus()},blank(d){$('dlg').close();stop();act(()=>S.fast[d.t][d.i]={t:'',p:null,on:false,d:true})},
   slot(d){if(hold)return;const q=S.rounds[S.view];if(facing(q)&&!q.fo.skip&&(q.fo.who===null||q.fo.win!==null)){if(!calm.matches)document.querySelector('.who').animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:350});return}const s=S.rounds[S.view].s[d.i];$('sy')?.focus()},
   edit(){},retype(){doubt=null;draw();$('sy')?.focus()},miss(){doubt=null;if($('dlg').open)$('dlg').close();strike()},peek(){peek()},same(d){const r=S.rounds[S.view],s=r.s[d.i],v=doubt?.v;doubt=null;$('dlg').close();learn(r.q,s,v);open(+d.i,s.t,s.p)},pass(){stop();typing='';const n=turnF();act(()=>S.fast[n.t][n.k]={t:'',p:null,on:false,d:true})},
   other(){act(()=>{const r=S.rounds[S.view];r.fo=face0();deal(S.view)})},
@@ -410,6 +431,9 @@ const A={
   buzz(d){act(()=>{const f=S.rounds[S.view].fo;f.who=f.turn=+d.i});snd('go')},
   who(d){stop();act(()=>S.rounds[S.view].p=+d.i)},
   cnt(d){act(()=>S.cnt[d.t]=Math.min(9,Math.max(1,S.cnt[d.t]+ +d.i)))},
+  song(){if(song){hushMusic(300);return}const q=[S.mute,S.quiet];S.mute=S.quiet=false;if($('mf'))S.from=Math.max(0,+val('mf')||0);music(true);[S.mute,S.quiet]=q},
+  songfile(){$('mfile').value='';$('mfile').click()},
+  nosong(){hushMusic(0);mine=null;store('readwrite',o=>o.delete('song')).catch(()=>{});$('sx')?.remove();$('sm').textContent='Canción quitada. Queda solo el redoble.'},
   hear(d){const m=S.mute;S.mute=false;snd(d.i);S.mute=m},
   mine(d){want=d.i;$('afile').value='';$('afile').click()},
   unmine(d){own[d.i]='';delete bufs[d.i];try{localStorage.removeItem(KEY+'-son-'+d.i)}catch{}const b=document.querySelector(`[data-a=mine][data-i=${d.i}]`);b.textContent='Usar mi audio';b.nextElementSibling?.remove();$('sm').textContent='Volvió el sonido de la app.'},
@@ -466,6 +490,9 @@ $('card').addEventListener('change',async e=>{const f=e.target.files[0],v=S.view
   catch{hush();msg='No pude leer la tarjeta. Prueba sin reflejos y con la tarjeta llenando la foto, o escribe cada respuesta al abrirla.'}
   busy=false;note=S.view===v?msg:'';save();draw()});
 const tell=m=>{const p=$('tm');if(p){p.hidden=false;p.textContent=m}};
+$('mfile').addEventListener('change',e=>{const f=e.target.files[0],say=t=>{const p=$('sm');if(p)p.textContent=t};if(!f)return;if(f.size>25e6){say('Esa canción pesa demasiado. Máximo 25 MB.');return}
+  const u=URL.createObjectURL(f),t=new Audio(u);t.onerror=()=>{URL.revokeObjectURL(u);say('No se pudo abrir esa canción. Prueba con MP3, M4A o WAV.')};
+  t.onloadedmetadata=()=>{URL.revokeObjectURL(u);mine=f;hushMusic(0);if(!$('sx'))$('sf').insertAdjacentHTML('afterend','<button type="button" id="sx" data-a="nosong">Quitar</button>');store('readwrite',o=>o.put(f,'song')).then(()=>say('Canción lista. Se guarda solo en este dispositivo.'),()=>say('Canción lista, pero no se pudo guardar: se perderá al cerrar la app.'))}});
 $('afile').addEventListener('change',async e=>{const f=e.target.files[0],k=want,say=t=>{const p=$('sm');if(p)p.textContent=t};if(!f||!(k in own))return;
   if(f.size>900000){say('Ese audio pesa mucho. Usa uno corto, de menos de 900 KB.');return}
   try{ac=ac||new AudioContext();const b=await ac.decodeAudioData(await f.arrayBuffer());const u=await new Promise((y,n)=>{const r=new FileReader();r.onload=()=>y(r.result);r.onerror=n;r.readAsDataURL(f)});

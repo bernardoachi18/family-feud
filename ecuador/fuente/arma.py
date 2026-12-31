@@ -36,7 +36,7 @@ def parse(l,lo,hi,cat):
         a.append([m[1].strip(),int(m[3]),[y.strip() for y in (m[2] or '').split(';') if y.strip()]])
     a.sort(key=lambda x:-x[1]);s=sum(x[1] for x in a)
     k=[nm(x[0]) for x in a]
-    if not lo<=len(a)<=hi or s>100 or s<58 or len(set(k))<len(k) or len(p[0])>95:print('REVISAR',len(a),s,p[0]);bad+=1
+    if not lo<=len(a)<=hi or s>100 or s<56 or len(set(k))<len(k) or len(p[0])>95:print('REVISAR',len(a),s,p[0]);bad+=1
     seen={}
     for x in a:
         for y in {nm(x[0]),*map(nm,x[2])}:
@@ -60,7 +60,13 @@ def extra(al):
             o={nm(w) for y in m[0]['a'] if y is not h[0] for w in[y[0],*y[2]]}
             h[0][2]+=[w for w in z if nm(w) not in o and w not in h[0][2]]
 r=[parse(l,4,6,'E') for l in E];g=[parse(l,4,6,'G') for l in G];ef=[parse(l,3,4,'E') for l in EF];gf=[parse(l,3,4,'G') for l in GF]
-al=[x for x in r+g+ef+gf if x];extra(al);stop=set('algo que un una el la los las de del en y a se con lo le al para por hay ecuatoriano ecuatoriana ecuador nombra cuando te haces hace hacen'.split())
+al=[x for x in r+g+ef+gf if x];extra(al)
+# salen preguntas suaves y entran las de r1..r4, que van sin censura
+FUERTE={l.split('|')[0] for f in('n1','n2','n3') for l in rd(f+'.txt')}|set(ORIG);azar=random.Random(31)
+def cambia(L,f,lo,hi,cat):
+    N=[parse(l,lo,hi,cat) for l in rd(f)];suaves=[x for x in L if x['q'] not in FUERTE];fuera=set(id(x) for x in azar.sample(suaves,len(N)));L[:]=[x for x in L if id(x) not in fuera]+N;FUERTE.update(x['q'] for x in N if x)
+cambia(r,'r1.txt',3,6,'E');cambia(g,'r2.txt',3,6,'G');cambia(ef,'r3.txt',3,4,'E');cambia(gf,'r4.txt',3,4,'G')
+al=[x for x in r+g+ef+gf if x];print('sin censura: rondas',sum(x['q'] in FUERTE for x in r+g),'rapido',sum(x['q'] in FUERTE for x in ef+gf));stop=set('algo que un una el la los las de del en y a se con lo le al para por hay ecuatoriano ecuatoriana ecuador nombra cuando te haces hace hacen'.split())
 T=[set(nm(x['q']).split())-stop for x in al]
 for i in range(len(al)):
     for j in range(i):

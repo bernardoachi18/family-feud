@@ -18,7 +18,7 @@ La lectura de tarjetas con foto usa Tesseract.js (licencia en `ocr/LICENCIA-tess
 
 ## Edición Ecuador
 
-En `ecuador/` hay otra versión con 620 preguntas incluidas, para adultos y con groserías (75% cultura ecuatoriana, 25% general). No usa tarjetas ni cámara.
+En `ecuador/` hay otra versión con 620 preguntas incluidas (la mitad sin censura, para adultos) (75% cultura ecuatoriana, 25% general). No usa tarjetas ni cámara.
 Las preguntas están en `ecuador/fuente/*.txt`; `arma.py` las revisa y genera `ecuador/preguntas.js`.
 `formas*.txt` y `sinonimos.txt` tienen las otras formas de decir cada respuesta.
 Los puntos son estimados: no salen de una encuesta real.

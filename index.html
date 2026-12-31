@@ -130,6 +130,17 @@ td,th{font-weight:400;padding:6px;border-bottom:2px solid #2a4bb0;text-align:end
 .rev{display:grid;grid-template-columns:22px minmax(0,1fr) 84px 48px;gap:8px;align-items:center}.rev b{font:400 24px/1 var(--d);color:var(--gold)}.rev button{padding:0;font-size:24px}#dlg.revd{width:min(720px,calc(100vw - 24px))}.revd input:invalid{outline:4px solid #ff4b52;background:#ffe3e4}
 .pick{display:grid;gap:8px}.pick button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:start;font:400 24px/1.15 var(--d);min-height:54px}.pick b{font-weight:400}.done{border-color:var(--gold);color:var(--gold)}.plusr{margin:8px 0 18px}.revd .rev{margin-bottom:8px}
 #big.inter:not(:has(img)) .says{margin:auto;align-self:center;max-width:80vw}#big.inter:not(:has(img)) .says::before{display:none}
+.fm{padding-block:8px 16px;gap:6px}.fm h1{margin:0;font:400 clamp(24px,3.4vw,44px)/1.1 var(--d);text-transform:uppercase;letter-spacing:.04em;color:var(--red);-webkit-text-stroke:.14em #fff;paint-order:stroke fill}
+.fast h2{color:var(--c1)}.fast{gap:clamp(8px,2vw,24px)}
+.cell{flex:1;display:flex;min-height:46px;border:3px solid #dfe9ff;border-radius:8px;overflow:hidden;background:linear-gradient(#3b86ff,#1144cc 48%,#0a2b94 52%,#1650d8)}
+.cell button{border:0;border-radius:0;background:none;min-height:0;padding:2px 10px;font:400 clamp(17px,2.5vw,33px)/1.05 var(--d);opacity:1;text-shadow:0 2px 0 var(--navy)}.cell button:active{transform:none}
+.cell .ans{flex:1;display:flex;align-items:center;gap:.5em;text-align:start;text-transform:uppercase}.cell i{font-style:normal;color:#bcd5ff}.cell span{overflow-wrap:anywhere}.cell .long{font-size:.74em}
+.cell .pts{width:clamp(48px,7vw,86px);border-inline-start:3px solid #dfe9ff;background:linear-gradient(#7db4ff,#1b55dd)}.cell .off{background:#0a2b94}.cell .shut{background:linear-gradient(#ffdc55,var(--or));color:var(--navy);text-shadow:none}
+.cell.next{border-color:var(--c1);background:#fff;animation:nxt .8s ease-in-out infinite alternate}.cell.next .ans,.cell.next i{color:var(--navy);text-shadow:none}@keyframes nxt{to{box-shadow:0 0 26px 4px var(--c1)}}
+.desk.one{grid-template-columns:minmax(0,1fr) auto}
+@media(max-width:620px){.desk.one{grid-template-columns:1fr}.cell button{padding:2px 6px}}
+@media(max-height:680px) and (min-width:621px){.cell{min-height:38px}.fast .slot,.fast>div{gap:4px}.fm{padding-block:3px 6px;gap:0}.fm h1{font-size:26px}.fast p b{font-size:1.1em}.play{gap:7px}.play .mid{min-height:0}}
+.cell.now{border-color:#ffdc55;animation:now .8s ease-in-out infinite alternate}@keyframes now{to{box-shadow:0 0 26px 4px #ffdc55}}.none{width:100%;margin-top:18px;min-height:56px;background:#fff;color:var(--red);border-color:var(--red);font:400 24px/1.1 var(--d)}
 </style></head><body>
 <link rel="preload" as="image" href="host-medio.webp">
 <script src="lector.js"></script>
@@ -144,7 +155,7 @@ const face0=()=>({who:null,turn:0,res:[null,null],k:0,win:null,skip:false});
 const round=()=>({fo:face0(),p:0,step:'intro',look:false,q:'',n:6,s:Array.from({length:6},slot),ctl:null,x:0,won:null});
 const MULT=[1,2,2];
 const fresh=o=>({f5:Array(5).fill(null),mc:o?.mc??true,show:o?.show||'Family Feud',fs:-1,cnt:o?.cnt||[3,3],pn:o?.pn||[[],[]],names:o?.names||['Equipo A','Equipo B'],mult:[...MULT],fm:3,secs:o?.secs||15,mute:!!o?.mute,
-  view:-1,rounds:MULT.map(round),fast:[0,1].map(()=>Array.from({length:5},()=>({t:'',p:null,on:false})))});
+  view:-1,rounds:MULT.map(round),fast:[0,1].map(()=>Array.from({length:5},()=>({t:'',p:null,on:false,d:false})))});
 let S,past=[],note='',typed=null,clock=0,left=0,hold=0,flip=-1,late=false,seen='',busy=false,want=0;
 let pic='';try{pic=localStorage.getItem(KEY+'-titulo')||''}catch{}
 if(!/^data:image\/(png|webp|jpeg);base64,/.test(pic))pic='';
@@ -257,17 +268,20 @@ function roundView(r){const face=facing(r),f=r.fo,live=r.won!==null?r.won:face?(
   <div class="desk"><div class="marks" role="img" aria-label="${r.x} de 3 fallos">${[0,1,2].map(i=>`<i class="${i<r.x?'hit':''}">X</i>`).join('')}</div><div class="mid" role="status">${midView(r)}</div>
   ${r.won===null?`<button class="buzz ${late?'call':''}" id="x" data-a="x" ${mute?'disabled':''} aria-label="Marcar fallo">X</button>`:hold?'<span></span>':btn('next','adv',S.view+1<S.rounds.length?'Siguiente ronda':'Dinero rápido','go1',S.view+1)}</div></main>`}
 
-const dups=()=>[0,1,2,3,4].filter(i=>norm(S.fast[0][i].t)&&norm(S.fast[0][i].t)===norm(S.fast[1][i].t));
-function fastView(){const N=S.names,k=S.fs,f=first(Math.max(0,k)),o=k<5?[f,1-f]:[0,1];
+function fastView(){const N=S.names,k=S.fs,f=first(0);
   const side=(n,l)=>{const ok=(n===1?[0,1,2]:[3,4]).every(i=>S.f5[i]);return`<button id="sd${n}" class="${ok?'done':''}" data-a="photo" data-i="${n}" ${busy?'disabled':''}>${busy&&want===n?'Leyendo…':ok?`✓ Lado ${n} listo`:l}</button>`};
   if(k<0)return`<main class="stage"><h1 class="logo">Dinero rápido</h1><p class="lead">${base(0)===base(1)?'Van empatados. Empieza':'Empieza el equipo con menos puntos:'} ${esc(N[f])}</p>${window.readFast?`<div class="card"><p>Fotografía los dos lados de la tarjeta, uno por uno.</p><div class="row">${side(1,'Leer lado 1 (preguntas 1 a 3)')}${side(2,'Leer lado 2 (preguntas 4 y 5)')}</div>${note?`<p class="ok" role="status">${esc(note)}</p>`:''}</div>`:''}<div class="row"><button id="fgo" class="go1" data-a="fs" data-i="0" ${busy?'disabled':''}>${window.readFast&&!S.f5.every(Boolean)?'Empezar sin foto':'¡Empezar!'}</button></div></main>`;
-  if(k<5)return`<main class="stage top"><p class="dots" aria-label="Pregunta ${k+1} de 5">${[0,1,2,3,4].map(i=>`<i class="${i<=k?'hit':''}">${i+1}</i>`).join('')}</p>${S.f5[k]?.q?`<p class="q">${esc(S.f5[k].q)}</p>`:''}
-   <div class="vs">${o.map(t=>`<label class="tm${t}">${t===f?'1.º':'2.º'} ${esc(N[t])}<em>${esc(pname(t,S.rounds.length+k))}</em><input id="f${t}${k}" data-t="${t}" data-i="${k}" maxlength="40" autocomplete="off" enterkeyhint="next" value="${esc(S.fast[t][k].t)}" placeholder="Respuesta"></label>`).join('<b></b>')}</div>
-   <p class="warn" id="fsay" role="status">${esc(fsay(k))}</p><div class="row">${btn('fb','fs','Atrás','',k-1)}${ring()}${btn('fn','fs',k<4?'Siguiente':'Ver respuestas','go1',k+1)}</div></main>`;
-  const all=S.fast.flat().every(s=>s.on);
-  return`<main class="play"><div class="frame"><div class="pot">× ${S.fm}</div><div class="fast">${o.map(t=>`<div><h2>${esc(N[t])}</h2>${S.fast[t].map((s,i)=>`<button class="slot on" id="p${t}${i}" data-a="fp" data-t="${t}" data-i="${i}" aria-label="${esc(s.t||'Sin respuesta')}: ${s.on?s.p+' puntos':'revelar puntos'}"><span>${esc(s.t||'—')}</span><b class="${s.on?'':'shut'}">${s.on?s.p:'?'}</b></button>`).join('')}<p>Suma <b>${fpts(t)}</b></p></div>`).join('')}</div></div>
-   <div class="desk two"><p class="mid" role="status">${esc(note||'Toca un ? para revelar los puntos.')}</p><div class="row">${btn('fb','fs','Corregir respuestas','',0)}${`<button id="fin" class="${all?'go1':''}" data-a="adv" data-i="${S.rounds.length+1}" ${all?'':'disabled'}>Ver ganador</button>`}</div></div></main>`}
-function fsay(k){return dups().includes(k)?`¡Repetida! ${S.names[1-first(k)]} debe dar otra respuesta.`:''}
+  const nx=turnF(),rv=nx?null:turnF('on'),q=S.f5[(nx||rv)?.k]?.q;
+  const cell=(t,i)=>{const s=S.fast[t][i],is=v=>v&&v.t===t&&v.k===i,on=is(nx),rn=is(rv);
+    return`<div class="cell ${on?'next':rn?'now':''}"><button class="ans" id="a${t}${i}" data-a="ans" data-t="${t}" data-i="${i}" ${s.d||on?'':'disabled'} aria-label="${s.d?'Corregir':'Escribir'} respuesta ${i+1} de ${esc(N[t])}${s.d?': '+esc(s.t||'sin respuesta'):''}"><i>${i+1}.</i><span class="${s.t.length>16?'long':''}">${s.d?esc(s.t||'—'):''}</span></button><button class="pts ${s.on?(shown===t+''+i?'flip':''):rn?'shut':'off'}" id="p${t}${i}" data-a="fp" data-t="${t}" data-i="${i}" ${s.on||rn?'':'disabled'} aria-label="${s.on?'Corregir puntos':'Revelar puntos'} ${i+1} de ${esc(N[t])}">${s.on?s.p:rn?'?':''}</button></div>`};
+  return`<main class="play ${nx||rv?'tm'+(nx||rv).t:''}">${q?`<p class="q">${esc(q)}</p>`:''}<div class="frame fm"><h1 class="face">Dinero rápido × ${S.fm}</h1><div class="fast">${[0,1].map(t=>`<div class="tm${t}"><h2>${esc(N[t])}</h2>${[0,1,2,3,4].map(i=>cell(t,i)).join('')}<p>Suma <b>${fpts(t)}</b></p></div>`).join('')}</div></div>
+   <div class="desk one"><div class="mid" role="status">${nx?`${ring()}<div class="who"><p>${esc(N[nx.t])}</p><b>${esc(pname(nx.t,S.rounds.length+nx.k))}</b><p class="sub">Pregunta ${nx.k+1}. ${nx.two?'Responde segundo, sin repetir':'Responde primero'}</p></div>`:rv?`<div class="who"><p>Respuesta de ${esc(N[rv.t])}</p><b>${esc(S.fast[rv.t][rv.k].t||'Nada')}</b></div>`:'<p>¡Listo! Ya hay ganador.</p>'}</div>${nx?'':rv?'<button id="rvl" class="go1" data-a="reveal">Revelar puntos</button>':`<button id="fin" class="go1" data-a="adv" data-i="${S.rounds.length+1}">Ver ganador</button>`}</div></main>`}
+// casilla que sigue: los equipos se alternan para responder primero
+function turnF(w='d'){for(let k=0;k<5;k++)for(const two of[0,1]){const t=two?1-first(k):first(k);if(!S.fast[t][k][w])return{t,k,two}}return null}
+function askAns(t,i){const s=S.fast[t][i],q=S.f5[i]?.q,put=v=>act(()=>S.fast[t][i]={t:v,p:null,on:false,d:true});
+  sheet(`<h2>${esc(S.names[t])}: ${esc(pname(t,S.rounds.length+i))}</h2><p>${esc(q||'Pregunta '+(i+1))}</p><label>Respuesta<input id="an" required maxlength="40" autocomplete="off" enterkeyhint="done" value="${esc(s.t)}"></label><p class="tip" id="rm" role="status"></p><div class="bar"><button type="button" data-a="close">Cancelar</button><button type="button" data-a="blank" data-t="${t}" data-i="${i}">Sin respuesta</button><button class="main">Guardar</button></div>`,()=>{const v=val('an'),o=S.fast[1-t][i];
+    if(norm(v)&&norm(v)===norm(o.t)){$('rm').textContent=`¡Repetida! ${S.names[1-t]} ya dijo eso. Pide otra respuesta.`;snd('no');$('an').select();return false}
+    stop();put(v)})}
 
 function endView(){const a=total(0),b=total(1);
   return`<main class="stage res ${S.mc?'withmc':''}">${confetti()}${mcPic()}<p class="lead">${a===b?'Terminaron en':'¡Ganó!'}</p><h1 class="logo">${a===b?'Empate':esc(S.names[a>b?0:1])}</h1><p class="joke">${esc(endJoke())}</p>${tally()}<div class="row">${btn('sc1','score','Ver puntaje')}${btn('new2','new','Nueva partida','go1')}</div></main>`}
@@ -288,10 +302,16 @@ function askSlot(i){const s=S.rounds[S.view].s[i];sheet(`<h2>Respuesta ${i+1}</h
   <div class="bar"><button type="button" data-a="close">Cancelar</button>${s.on?`<button type="button" data-a="hide" data-i="${i}">Tapar</button>`:''}<button class="main">${s.on?'Guardar':'Mostrar'}</button></div>`,()=>open(i,val('dt'),+val('dp')))}
 // ¿la respuesta del jugador se parece a la de la tarjeta?
 const alike=(x,c)=>{const n=norm(x);return n.length>2&&c.split('/').some(o=>{const m=norm(o);return m===n||(m.length>2&&(m.includes(n)||n.includes(m)))})};
-function askFast(t,i,hand){const s=S.fast[t][i],c=S.f5[i];
-  if(c&&!hand){const g=c.a.findIndex(a=>alike(s.t,a.t));sheet(`<h2>${esc(s.t||'Sin respuesta')}</h2><p>¿Con cuál de la tarjeta coincide?</p><div class="pick">${c.a.map((a,j)=>`<button type="button" class="${j===g?'main':''}" data-a="pick" data-t="${t}" data-i="${i}" data-p="${a.p}"><span>${esc(a.t)}</span><b>${a.p}</b></button>`).join('')}<button type="button" class="${g<0?'main':''}" data-a="pick" data-t="${t}" data-i="${i}" data-p="0"><span>No está en la tarjeta</span><b>0</b></button></div><div class="bar"><button type="button" data-a="close">Cancelar</button><button type="button" data-a="byhand" data-t="${t}" data-i="${i}">Escribir los puntos</button></div>`,null);return}
-sheet(`<h2>${esc(s.t||'Sin respuesta')}</h2><label>Puntos en la tarjeta<input id="dp" required type="number" inputmode="numeric" min="0" max="100" value="${s.p??0}"></label><p class="tip">Pon el número de la tarjeta. La app lo triplica sola.</p>
-  <div class="bar"><button type="button" data-a="close">Cancelar</button><button class="main">Revelar</button></div>`,()=>{const p=+val('dp');act(()=>Object.assign(S.fast[t][i],{p,on:true}));snd(p?'ok':'no')});$('dp').select()}
+const stem=x=>norm(x).replace(/s$/,''),match=(x,c)=>stem(x).length>1&&[c,...c.split('/')].some(o=>stem(o)===stem(x));
+let shown='';
+const score=(t,i,p)=>{shown=t+''+i;act(()=>Object.assign(S.fast[t][i],{p,on:true}));shown='';snd(p?'ok':'no')};
+// si coincide con la tarjeta, o no hubo respuesta, revela directo; si no, pregunta
+function reveal(t,i){const s=S.fast[t][i],c=S.f5[i];if(!s.t)return score(t,i,0);const g=c&&c.a.find(a=>match(s.t,a.t));g?score(t,i,g.p):askFast(t,i)}
+function askFast(t,i){const s=S.fast[t][i],c=S.f5[i];
+  if(c){const g=c.a.findIndex(a=>alike(s.t,a.t)),b=(l,p,k)=>`<button type="button" class="${k}" data-a="pick" data-t="${t}" data-i="${i}" data-p="${p}"><span>${esc(l)}</span><b>${p}</b></button>`;
+    sheet(`<h2>${esc(s.t||'Sin respuesta')}</h2><p>¿Cuál de la tarjeta es la misma?</p><div class="pick">${c.a.map((a,j)=>b(a.t,a.p,j===g?'main':'')).join('')}</div><button type="button" class="none" data-a="pick" data-t="${t}" data-i="${i}" data-p="0">Ninguna: 0 puntos</button>`,null);return}
+  sheet(`<h2>${esc(s.t||'Sin respuesta')}</h2><label>Puntos en la tarjeta<input id="dp" required type="number" inputmode="numeric" min="0" max="100" value="${s.p??0}"></label><p class="tip">Pon el número de la tarjeta. La app lo triplica sola.</p>
+  <div class="bar"><button type="button" data-a="close">Cancelar</button><button class="main">Revelar</button></div>`,()=>score(t,i,+val('dp')));$('dp').select()}
 function settings(){
   sheet(`<h2>Ajustes</h2><label>Nombre del show<input id="sh" maxlength="24" value="${esc(S.show)}"></label><div class="bar" style="margin:0 0 12px"><button type="button" id="tp" data-a="titlepic">${pic?'Cambiar imagen del título':'Usar una imagen como título'}</button>${pic?'<button type="button" id="tq" data-a="nopic">Quitar imagen</button>':''}</div><p id="tm" role="status" hidden></p><label>Equipo 1<input id="n0" maxlength="24" value="${esc(S.names[0])}"></label><label>Equipo 2<input id="n1" maxlength="24" value="${esc(S.names[1])}"></label>
   <label>Segundos del cronómetro<input id="sc" type="number" min="3" max="120" required value="${S.secs}"></label>
@@ -311,14 +331,14 @@ const A={
   adv(d){const v=+d.i,R=S.rounds.length;if(v<=R){A.tab(d);explain(v)}else if(S.mc)inter('Y el resultado es…',['¡Redoble de tambores!'],'¡Revelar!',()=>A.tab(d));else A.tab(d)},
   play(){const nu=!inGame();act(()=>{const i=S.rounds.findIndex(r=>r.won===null);S.view=i<0?S.rounds.length:i});if(nu){snd('go');inter('¡Bienvenidos!',[S.names.join(' contra ')],'Continuar',()=>explain(0))}},
   begin(){act(()=>S.rounds[S.view].step='board')},score:scores,
-  fs(d){stop();act(()=>S.fs=+d.i);if(S.fs>=0&&S.fs<5)$('f'+first(S.fs)+S.fs).focus()},
+  fs(d){stop();act(()=>S.fs=+d.i)},ans(d){askAns(+d.t,+d.i)},blank(d){$('dlg').close();stop();act(()=>S.fast[d.t][d.i]={t:'',p:null,on:false,d:true})},
   slot(d){if(hold)return;const q=S.rounds[S.view];if(facing(q)&&!q.fo.skip&&(q.fo.who===null||q.fo.win!==null)){if(!calm.matches)document.querySelector('.who').animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:350});return}const s=S.rounds[S.view].s[d.i];s.t&&s.p!==null?open(+d.i,s.t,s.p):askSlot(+d.i)},
   edit(d){if(hold)return;askSlot(+d.i)},
   hide(d){$('dlg').close();act(()=>Object.assign(S.rounds[S.view].s[d.i],{on:false,c:false}));if(facing(S.rounds[S.view])){S.rounds[S.view].fo.skip=true;save();draw()}},
   x:strike,
   ctl(d){let w;act(()=>{const r=S.rounds[S.view];r.ctl=+d.i;r.p=(S.view+r.fo.k+1)%S.cnt[r.ctl];w=settle(r);if(w)pause()});const r=S.rounds[S.view];if(!w)splash('tm'+r.ctl,'¡Turno de '+S.names[r.ctl]+'!','Empieza '+pname(r.ctl,r.p),1500,'go')},
   n(d){act(()=>{const r=S.rounds[S.view];r.n=Math.min(6,Math.max(1,r.n+ +d.i))})},
-  fp(d){const s=S.fast[d.t][d.i];if(s.p!==null&&!s.on){act(()=>s.on=true);snd(s.p?'ok':'no')}else askFast(+d.t,+d.i)},
+  fp(d){S.fast[d.t][d.i].on?askFast(+d.t,+d.i):reveal(+d.t,+d.i)},reveal(){const n=turnF('on');if(n)reveal(n.t,n.k)},
   clock(){if(clock){stop();paint();return}late=false;left=S.secs;clock=setInterval(()=>{left--;if(left<=0){stop();late=true;snd('time')}else if(left<=5)snd('tick');paint()},1000);paint()},
   buzz(d){act(()=>{const f=S.rounds[S.view].fo;f.who=f.turn=+d.i});snd('go')},
   who(d){stop();act(()=>S.rounds[S.view].p=+d.i)},
@@ -328,7 +348,7 @@ const A={
   reviewF,fdel(d){found=grabF();found.qs[d.t].a.splice(+d.i,1);reviewF()},fadd(d){found=grabF();found.qs[d.t].a.push({t:'',p:''});reviewF()},
   review,rdel(d){found=grab();found.a.splice(+d.i,1);review()},radd(){found=grab();found.a.push({t:'',p:''});review()},
   photo(d){want=+d.i||0;shut()},
-  pick(d){$('dlg').close();const p=+d.p;act(()=>Object.assign(S.fast[d.t][d.i],{p,on:true}));snd(p?'ok':'no')},byhand(d){$('dlg').close();askFast(+d.t,+d.i,true)},
+  pick(d){$('dlg').close();score(+d.t,+d.i,+d.p)},
   setup(){act(()=>S.view=-2)},
   people(){sheet(`<h2>Jugadores</h2><p>En orden de turno. El primero es el capitán.</p><div class="ppl">${[0,1].map(t=>`<div><b>${esc(S.names[t])}</b>${Array.from({length:S.cnt[t]},(_,i)=>`<input id="j${t}${i}" maxlength="14" autocomplete="off" aria-label="Jugador ${i+1} de ${esc(S.names[t])}" placeholder="Jugador ${i+1}" value="${esc(S.pn[t][i]||'')}">`).join('')}</div>`).join('')}</div><div class="bar"><button type="button" data-a="close">Cancelar</button><button class="main">Guardar</button></div>`,()=>act(()=>S.pn=[0,1].map(t=>Array.from({length:S.cnt[t]},(_,i)=>val('j'+t+i)))))},
   set:settings,help,close(){$('dlg').close()},
@@ -340,12 +360,10 @@ $('dlg').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='dt'&&
 $('dlg').addEventListener('submit',e=>{e.preventDefault();const f=submit;if(f&&f()===false)return;$('dlg').close()});
 $('big').addEventListener('click',e=>{const b=$('big');if(b.classList.contains('inter')){if(!e.target.closest('#go'))return;hush();b.innerHTML='';const f=after;after=null;if(f)f()}else hush()});
 addEventListener('focusin',()=>typed=null);
-$('app').addEventListener('input',e=>{const d=e.target.dataset;if(d.t===undefined&&d.name===undefined)return;if(typed!==e.target.id){push();typed=e.target.id;if($('undo'))$('undo').disabled=false}
-  if(d.name!==undefined){S.names[d.name]=e.target.value.trim()||['Equipo A','Equipo B'][d.name];save();return}
-  note='';Object.assign(S.fast[d.t][d.i],{t:e.target.value,p:null,on:false});save();$('fsay').textContent=fsay(+d.i)});
+$('app').addEventListener('input',e=>{const d=e.target.dataset;if(d.name===undefined)return;if(typed!==e.target.id){push();typed=e.target.id;if($('undo'))$('undo').disabled=false}
+  if(d.name!==undefined){S.names[d.name]=e.target.value.trim()||['Equipo A','Equipo B'][d.name];save();return}});
 $('app').addEventListener('keydown',e=>{if(e.key!=='Enter'||e.target.tagName!=='INPUT')return;e.preventDefault();
-  if(e.target.dataset.name!==undefined){e.target.id==='h0'?$('h1').focus():e.target.blur();return}
-  +e.target.dataset.t===first(S.fs)?$('f'+(1-first(S.fs))+S.fs).focus():$('fn').click()});
+  if(e.target.dataset.name!==undefined)e.target.id==='h0'?$('h1').focus():e.target.blur()});
 
 let found=null;
 const swap=(h,f)=>{if($('dlg').open)$('dlg').close();sheet(h,f)};
@@ -364,7 +382,7 @@ function review(){const c=found,miss=c.a.filter(a=>!a.t||a.p==='').length+(c.q?0
   $('dlg').classList.add('revd');(document.querySelector('.rev input:invalid,#rq:invalid')||$('rok')).focus()}
 const grabF=()=>({from:found.from,qs:found.qs.map((c,n)=>({q:val('q'+n),a:c.a.map((_,i)=>({t:val(`t${n}_${i}`),p:val(`p${n}_${i}`)}))}))});
 function reviewF(){const c=found,miss=c.qs.some(q=>q.a.some(a=>!a.t||a.p===''));
-  swap(`<h2>Revisa el lado ${c.from?2:1}</h2><p class="tip" id="rm" role="status">${miss?'No leí bien lo marcado en rojo. Escríbelo para continuar.':'Compara con la tarjeta y corrige lo que haga falta.'}</p>${c.qs.map((q,n)=>`<label>Pregunta ${c.from+n+1}<input id="q${n}" maxlength="200" autocomplete="off" value="${esc(q.q)}"></label><div class="rev">${q.a.map((a,i)=>`<b>${i+1}</b><input id="t${n}_${i}" required maxlength="60" autocomplete="off" aria-label="Pregunta ${c.from+n+1}, respuesta ${i+1}" value="${esc(a.t)}"><input id="p${n}_${i}" required type="number" inputmode="numeric" min="1" max="100" aria-label="Pregunta ${c.from+n+1}, puntos ${i+1}" value="${esc(a.p)}"><button type="button" data-a="fdel" data-t="${n}" data-i="${i}" ${q.a.length<2?'disabled':''} aria-label="Quitar respuesta ${i+1}">×</button>`).join('')}</div>${q.a.length<6?`<button type="button" class="plusr" data-a="fadd" data-t="${n}">Añadir respuesta</button>`:''}`).join('')}
+  swap(`<h2>Revisa el lado ${c.from?2:1}</h2><p class="tip" id="rm" role="status">${miss?'No leí bien lo marcado en rojo. Escríbelo para continuar.':'Compara con la tarjeta y corrige lo que haga falta.'}</p>${c.qs.map((q,n)=>`<label>Pregunta ${c.from+n+1}<input id="q${n}" maxlength="200" autocomplete="off" value="${esc(q.q)}"></label><div class="rev">${q.a.map((a,i)=>`<b>${i+1}</b><input id="t${n}_${i}" required maxlength="60" autocomplete="off" aria-label="Pregunta ${c.from+n+1}, respuesta ${i+1}" value="${esc(a.t)}"><input id="p${n}_${i}" required type="number" inputmode="numeric" min="1" max="100" aria-label="Pregunta ${c.from+n+1}, puntos ${i+1}" value="${esc(a.p)}"><button type="button" data-a="fdel" data-t="${n}" data-i="${i}" ${q.a.length<2?'disabled':''} aria-label="Quitar respuesta ${i+1}">×</button>`).join('')}</div>${q.a.length<4?`<button type="button" class="plusr" data-a="fadd" data-t="${n}">Añadir respuesta</button>`:''}`).join('')}
   <div class="bar"><button type="button" data-a="close">Cancelar</button><button class="go1" id="rok">Todo bien, continuar</button></div>`,()=>{const g=grabF(),bad=g.qs.findIndex(q=>q.a.reduce((x,a)=>x+ +a.p,0)>100);
     if(bad>=0){$('rm').textContent=`Los puntos de la pregunta ${g.from+bad+1} pasan de 100. Revísalos.`;$('rm').scrollIntoView();return false}
     act(()=>{g.qs.forEach((q,n)=>S.f5[g.from+n]={q:q.q,a:q.a.map(a=>({t:a.t,p:+a.p}))});note=S.f5.every(Boolean)?'Los dos lados están listos.':`Lado ${g.from?2:1} listo. Falta el lado ${g.from?1:2}.`});setTimeout(()=>{if(S.f5.every(Boolean))wide();else{want=g.from?1:2;shut()}})});
@@ -382,7 +400,7 @@ $('tfile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)r
     pic=c.toDataURL('image/png');let kept=true;try{localStorage.setItem(KEY+'-titulo',pic)}catch{kept=false}draw();tell(kept?'Imagen lista. Se guarda solo en este dispositivo.':'Imagen lista, pero no se pudo guardar: habrá que ponerla de nuevo al abrir la app.')}
   catch{tell('No se pudo abrir esa imagen. Prueba con PNG o JPG.')}});
 function start(d){let o=d?.S;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}
-  S=o?.rounds&&o?.fast?o:fresh();if(!S.show||S.show==='¡A la encuesta!')S.show='Family Feud';S.mc??=true;delete S.host;S.mult=[...MULT];S.fm=3;if(S.rounds.length!==3){S.rounds=MULT.map((_,i)=>S.rounds[i]||round());S.view=-1}S.f5??=Array(5).fill(null);S.cnt??=[3,3];S.pn??=[[],[]];S.rounds.forEach(r=>{r.p??=0;r.fo??={...face0(),skip:r.s.some(s=>s.on)}});S.fs??=S.fast.flat().some(s=>s.t||s.on)?5:-1;S.rounds.forEach(r=>r.step??=r.won!==null||r.s.some(s=>s.on||s.t)?'board':'intro');past=d?.past||[];draw();
+  S=o?.rounds&&o?.fast?o:fresh();if(!S.show||S.show==='¡A la encuesta!')S.show='Family Feud';S.mc??=true;delete S.host;S.mult=[...MULT];S.fm=3;if(S.rounds.length!==3){S.rounds=MULT.map((_,i)=>S.rounds[i]||round());S.view=-1}S.f5??=Array(5).fill(null);S.fast.flat().forEach(s=>s.d??=!!s.t||s.on);S.cnt??=[3,3];S.pn??=[[],[]];S.rounds.forEach(r=>{r.p??=0;r.fo??={...face0(),skip:r.s.some(s=>s.on)}});S.fs??=S.fast.flat().some(s=>s.t||s.on)?5:-1;S.rounds.forEach(r=>r.step??=r.won!==null||r.s.some(s=>s.on||s.t)?'board':'intro');past=d?.past||[];draw();
 }
 const h=window.claude?.hot;h?.snapshot?.(()=>({S,past:past.slice(-20)}));
 h?.ready?h.ready(start):start(h?.data);

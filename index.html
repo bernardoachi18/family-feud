@@ -129,6 +129,7 @@ td,th{font-weight:400;padding:6px;border-bottom:2px solid #2a4bb0;text-align:end
 @media(max-width:620px){.says ul{font-size:21px}.res.withmc{padding-bottom:30vh}.res>.mc{height:34vh}.withmc .joke::before{left:18%;top:auto;bottom:-17px;border-width:0 5px 5px 0}#big .says p{font-size:6vw}}
 .rev{display:grid;grid-template-columns:22px minmax(0,1fr) 84px 48px;gap:8px;align-items:center}.rev b{font:400 24px/1 var(--d);color:var(--gold)}.rev button{padding:0;font-size:24px}#dlg.revd{width:min(720px,calc(100vw - 24px))}.revd input:invalid{outline:4px solid #ff4b52;background:#ffe3e4}
 .pick{display:grid;gap:8px}.pick button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:start;font:400 24px/1.15 var(--d);min-height:54px}.pick b{font-weight:400}.done{border-color:var(--gold);color:var(--gold)}.plusr{margin:8px 0 18px}.revd .rev{margin-bottom:8px}
+#big.inter:not(:has(img)) .says{margin:auto;align-self:center;max-width:80vw}#big.inter:not(:has(img)) .says::before{display:none}
 </style></head><body>
 <link rel="preload" as="image" href="host-medio.webp">
 <script src="lector.js"></script>
@@ -171,7 +172,7 @@ function big(n){const b=$('big');b.innerHTML='<i>X</i>'.repeat(n);b.className='g
 function splash(cls,h,p,ms,k){const b=$('big');b.innerHTML=`${k==='rob'&&S.mc?'<img src="host-medio.webp" alt="">':''}<div><h2>${esc(h)}</h2><p>${esc(p)}</p></div>`;b.className='go rob '+cls;clearTimeout(bt);bt=setTimeout(hush,ms);snd(k)}
 let after=null;
 // El anfitrión habla y espera a que toquen el botón
-function inter(h,lines,label,next){if(!S.mc)return;clearTimeout(bt);after=next||null;const b=$('big');b.innerHTML=`<img src="host-medio.webp" alt=""><div class="says"><h2>${esc(h)}</h2>${lines.length>1?`<ul>${lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:`<p>${esc(lines[0])}</p>`}<button id="go" class="go1">${label||'Continuar'}</button></div>`;b.className='go inter';$('go').focus({preventScroll:true})}
+function inter(h,lines,label,next,must){if(!S.mc&&!must)return;clearTimeout(bt);after=next||null;const b=$('big');b.innerHTML=`${S.mc?'<img src="host-medio.webp" alt="">':''}<div class="says"><h2>${esc(h)}</h2>${lines.length>1?`<ul>${lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:`<p>${esc(lines[0])}</p>`}${label===null?'':`<button id="go" class="go1">${label||'Continuar'}</button>`}</div>`;b.className='go inter';$('go')?.focus({preventScroll:true})}
 function explain(v){snd('go');const duel=S.pn[0][v%S.cnt[0]]||S.pn[1][v%S.cnt[1]]?`Al buzzer: ${pname(0,v)} contra ${pname(1,v)}.`:`Al buzzer va el jugador ${v+1} de cada equipo.`;
   if(v===0)inter('Ronda 1',[duel,'La respuesta más alta decide si su equipo juega o pasa.','Con tres X, el otro equipo puede robar los puntos.']);
   else if(v===1)inter('Ronda 2',[duel,'Se juega igual que la ronda 1.','¡Pero aquí los puntos valen el doble!']);
@@ -326,7 +327,7 @@ const A={
   nopic(){pic='';try{localStorage.removeItem(KEY+'-titulo')}catch{}draw();$('tq').remove();$('tp').textContent='Usar una imagen como título';tell('Imagen quitada.')},
   reviewF,fdel(d){found=grabF();found.qs[d.t].a.splice(+d.i,1);reviewF()},fadd(d){found=grabF();found.qs[d.t].a.push({t:'',p:''});reviewF()},
   review,rdel(d){found=grab();found.a.splice(+d.i,1);review()},radd(){found=grab();found.a.push({t:'',p:''});review()},
-  photo(d){want=+d.i||0;$('card').value='';$('card').click()},
+  photo(d){want=+d.i||0;shut()},
   pick(d){$('dlg').close();const p=+d.p;act(()=>Object.assign(S.fast[d.t][d.i],{p,on:true}));snd(p?'ok':'no')},byhand(d){$('dlg').close();askFast(+d.t,+d.i,true)},
   setup(){act(()=>S.view=-2)},
   people(){sheet(`<h2>Jugadores</h2><p>En orden de turno. El primero es el capitán.</p><div class="ppl">${[0,1].map(t=>`<div><b>${esc(S.names[t])}</b>${Array.from({length:S.cnt[t]},(_,i)=>`<input id="j${t}${i}" maxlength="14" autocomplete="off" aria-label="Jugador ${i+1} de ${esc(S.names[t])}" placeholder="Jugador ${i+1}" value="${esc(S.pn[t][i]||'')}">`).join('')}</div>`).join('')}</div><div class="bar"><button type="button" data-a="close">Cancelar</button><button class="main">Guardar</button></div>`,()=>act(()=>S.pn=[0,1].map(t=>Array.from({length:S.cnt[t]},(_,i)=>val('j'+t+i)))))},
@@ -346,31 +347,34 @@ $('app').addEventListener('keydown',e=>{if(e.key!=='Enter'||e.target.tagName!=='
   if(e.target.dataset.name!==undefined){e.target.id==='h0'?$('h1').focus():e.target.blur();return}
   +e.target.dataset.t===first(S.fs)?$('f'+(1-first(S.fs))+S.fs).focus():$('fn').click()});
 
-// Antes de mostrar las respuestas, avisa por si el iPad está en espejo con la tele
 let found=null;
 const swap=(h,f)=>{if($('dlg').open)$('dlg').close();sheet(h,f)};
-function gate(c){found=c;swap(`<h2>Tarjeta leída</h2><p>Ahora verás las respuestas para revisarlas.</p><p class="tip">Si el iPad se está viendo en la tele, pausa el espejo antes de seguir.</p><div class="bar"><button type="button" data-a="close">Cancelar</button><button type="button" class="go1" id="see" data-a="${c.qs?'reviewF':'review'}">Ver respuestas</button></div>`,null)}
+// La tele muestra lo mismo que el iPad: los concursantes cierran los ojos desde la foto hasta que se confirma la tarjeta
+const snap=()=>{$('card').value='';$('card').click()};
+const shut=()=>inter('¡Ojos cerrados!',[(want===2&&S.f5[0]&&!S.f5[3])||(want===1&&S.f5[3]&&!S.f5[0])?'Concursantes, sigan sin mirar: falta el otro lado de la tarjeta.':'Concursantes, cierren los ojos. ¡Y sin hacer trampa, que los estoy viendo!'],'Tomar la foto',snap,true);
+const wide=()=>{snd('win');inter('¡Ya pueden abrir los ojos!',['La tarjeta está lista. A jugar se ha dicho.'],'Continuar',null,true)};
+function gate(c){found=c;c.qs?reviewF():review()}
 const grab=()=>({q:val('rq'),a:found.a.map((_,i)=>({t:val('rt'+i),p:val('rp'+i)}))});
 function review(){const c=found,miss=c.a.filter(a=>!a.t||a.p==='').length+(c.q?0:1);
   swap(`<h2>Revisa la tarjeta</h2><p class="tip" id="rm" role="status">${miss?'No leí bien lo marcado en rojo. Escríbelo para continuar.':`Leí ${c.a.length} respuestas. Compara con la tarjeta y corrige lo que haga falta.`}</p><label>Pregunta<input id="rq" required maxlength="200" autocomplete="off" value="${esc(c.q)}"></label>
   <div class="rev">${c.a.map((a,i)=>`<b>${i+1}</b><input id="rt${i}" required maxlength="60" autocomplete="off" aria-label="Respuesta ${i+1}" value="${esc(a.t)}"><input id="rp${i}" required type="number" inputmode="numeric" min="1" max="100" aria-label="Puntos ${i+1}" value="${esc(a.p)}"><button type="button" data-a="rdel" data-i="${i}" ${c.a.length<2?'disabled':''} aria-label="Quitar respuesta ${i+1}">×</button>`).join('')}</div>
   <div class="bar">${c.a.length<6?'<button type="button" data-a="radd">Añadir respuesta</button>':''}<button type="button" data-a="close">Cancelar</button><button class="go1" id="rok">Todo bien, continuar</button></div>`,()=>{const g=grab(),sum=g.a.reduce((q,a)=>q+ +a.p,0);
     if(sum>100){$('rm').textContent=`Los puntos suman ${sum} y no pueden pasar de 100. Revísalos.`;$('rm').scrollIntoView();return false}
-    act(()=>{const r=S.rounds[S.view];r.q=g.q;r.n=g.a.length;r.s=Array.from({length:6},(_,i)=>g.a[i]?{...slot(),t:g.a[i].t,p:+g.a[i].p}:slot());note=`${r.n} respuestas listas y ocultas. Ya puedes volver a poner el espejo.`})});
+    act(()=>{const r=S.rounds[S.view];r.q=g.q;r.n=g.a.length;r.s=Array.from({length:6},(_,i)=>g.a[i]?{...slot(),t:g.a[i].t,p:+g.a[i].p}:slot());note=`${r.n} respuestas listas y ocultas.`});setTimeout(wide)});
   $('dlg').classList.add('revd');(document.querySelector('.rev input:invalid,#rq:invalid')||$('rok')).focus()}
 const grabF=()=>({from:found.from,qs:found.qs.map((c,n)=>({q:val('q'+n),a:c.a.map((_,i)=>({t:val(`t${n}_${i}`),p:val(`p${n}_${i}`)}))}))});
 function reviewF(){const c=found,miss=c.qs.some(q=>q.a.some(a=>!a.t||a.p===''));
   swap(`<h2>Revisa el lado ${c.from?2:1}</h2><p class="tip" id="rm" role="status">${miss?'No leí bien lo marcado en rojo. Escríbelo para continuar.':'Compara con la tarjeta y corrige lo que haga falta.'}</p>${c.qs.map((q,n)=>`<label>Pregunta ${c.from+n+1}<input id="q${n}" maxlength="200" autocomplete="off" value="${esc(q.q)}"></label><div class="rev">${q.a.map((a,i)=>`<b>${i+1}</b><input id="t${n}_${i}" required maxlength="60" autocomplete="off" aria-label="Pregunta ${c.from+n+1}, respuesta ${i+1}" value="${esc(a.t)}"><input id="p${n}_${i}" required type="number" inputmode="numeric" min="1" max="100" aria-label="Pregunta ${c.from+n+1}, puntos ${i+1}" value="${esc(a.p)}"><button type="button" data-a="fdel" data-t="${n}" data-i="${i}" ${q.a.length<2?'disabled':''} aria-label="Quitar respuesta ${i+1}">×</button>`).join('')}</div>${q.a.length<6?`<button type="button" class="plusr" data-a="fadd" data-t="${n}">Añadir respuesta</button>`:''}`).join('')}
   <div class="bar"><button type="button" data-a="close">Cancelar</button><button class="go1" id="rok">Todo bien, continuar</button></div>`,()=>{const g=grabF(),bad=g.qs.findIndex(q=>q.a.reduce((x,a)=>x+ +a.p,0)>100);
     if(bad>=0){$('rm').textContent=`Los puntos de la pregunta ${g.from+bad+1} pasan de 100. Revísalos.`;$('rm').scrollIntoView();return false}
-    act(()=>{g.qs.forEach((q,n)=>S.f5[g.from+n]={q:q.q,a:q.a.map(a=>({t:a.t,p:+a.p}))});note=S.f5.every(Boolean)?'Los dos lados están listos. Ya puedes volver a poner el espejo.':`Lado ${g.from?2:1} listo. Falta el lado ${g.from?1:2}.`})});
+    act(()=>{g.qs.forEach((q,n)=>S.f5[g.from+n]={q:q.q,a:q.a.map(a=>({t:a.t,p:+a.p}))});note=S.f5.every(Boolean)?'Los dos lados están listos.':`Lado ${g.from?2:1} listo. Falta el lado ${g.from?1:2}.`});setTimeout(()=>{if(S.f5.every(Boolean))wide();else{want=g.from?1:2;shut()}})});
   $('dlg').classList.add('revd');(document.querySelector('.rev input:invalid')||$('rok')).focus()}
-$('card').addEventListener('change',async e=>{const f=e.target.files[0],v=S.view;if(!f||busy||!window.readCard)return;busy=true;note='';draw();let msg;
-  if(want){const n=want,go=S.fs;try{const j=await window.readFast(f,n===1?3:2);busy=false;draw();if(S.view===v&&S.fs===go)gate({from:n===1?0:3,qs:j.map(q=>({q:q.question,a:q.answers.map(a=>({t:a.text,p:a.points??''}))}))});return}
-    catch{busy=false;note=S.view===v?`No pude leer el lado ${n}. Revisa que sea el lado correcto, que se vean todas sus líneas azules y que no haya reflejos.`:'';draw();return}}
-  try{const j=await readCard(f),r=S.rounds[v];if(!r||r.step!=='intro'||S.view!==v)msg='';
+$('card').addEventListener('change',async e=>{const f=e.target.files[0],v=S.view;if(!f||busy||!window.readCard)return;busy=true;note='';draw();inter('Leyendo la tarjeta…',['Sigan con los ojos cerrados. Nadie mire todavía.'],null,null,true);let msg;
+  if(want){const n=want,go=S.fs;try{const j=await window.readFast(f,n===1?3:2);busy=false;hush();draw();if(S.view===v&&S.fs===go)gate({from:n===1?0:3,qs:j.map(q=>({q:q.question,a:q.answers.map(a=>({t:a.text,p:a.points??''}))}))});return}
+    catch{busy=false;hush();note=S.view===v?`No pude leer el lado ${n}. Revisa que sea el lado correcto, que se vean todas sus líneas azules y que no haya reflejos.`:'';draw();return}}
+  try{const j=await readCard(f),r=S.rounds[v];hush();if(!r||r.step!=='intro'||S.view!==v)msg='';
     else{msg='';busy=false;draw();gate({q:j.question,a:j.answers.map(a=>({t:a.text,p:a.points??''}))})}}
-  catch{msg='No pude leer la tarjeta. Prueba sin reflejos y con la tarjeta llenando la foto, o escribe cada respuesta al abrirla.'}
+  catch{hush();msg='No pude leer la tarjeta. Prueba sin reflejos y con la tarjeta llenando la foto, o escribe cada respuesta al abrirla.'}
   busy=false;note=S.view===v?msg:'';save();draw()});
 const tell=m=>{const p=$('tm');if(p){p.hidden=false;p.textContent=m}};
 $('tfile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;

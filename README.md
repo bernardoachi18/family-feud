@@ -15,3 +15,9 @@ La partida se guarda solo en ese dispositivo.
 ## Créditos
 
 La lectura de tarjetas con foto usa Tesseract.js (licencia en `ocr/LICENCIA-tesseract.md`) y ocurre dentro del dispositivo.
+
+## Edición Ecuador
+
+En `ecuador/` hay otra versión con 500 preguntas incluidas (75% cultura ecuatoriana, 25% general). No usa tarjetas ni cámara.
+Las preguntas están en `ecuador/fuente/*.txt`; `arma.py` las revisa y genera `ecuador/preguntas.js`.
+Los puntos son estimados: no salen de una encuesta real.

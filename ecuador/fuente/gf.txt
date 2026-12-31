@@ -1,0 +1,50 @@
+Un día de la semana que nadie quiere|Lunes 75|Domingo 9|Martes 4
+Un mes que se va muy rápido|Diciembre 40|Febrero 34|Agosto 6
+Algo frío|Hielo 37|Nieve 22|Helado 21|El corazón de tu ex(corazon) 8
+Algo que tiene ruedas|Carro 38|Bicicleta 26|Moto 13|Patines 9
+Algo que vuela|Avión 32|Pájaro 30|Mosca(mosquito) 11|El tiempo(tiempo) 11
+Un animal de la granja|Vaca 34|Gallina 23|Chancho 18|Caballo 10
+Un animal de la selva|León 33|Mono 22|Tigre 18|Elefante 11
+Algo que tiene un pirata|Parche 34|Loro 20|Pata de palo(pata) 17|Tesoro 13
+Algo que usa un vampiro|Capa 41|Colmillos 32|Ataúd 13
+Un disfraz de Halloween|Bruja 34|Vampiro 19|Fantasma 16|Payaso 11
+Un juego de mesa mundial|Monopolio(monopoly) 32|Ajedrez 28|Damas 13|Parchís 11
+Un deporte con pelota|Fútbol 52|Básquet 21|Tenis 11|Vóley 8
+Un deporte de los Juegos Olímpicos|Atletismo 32|Natación 27|Gimnasia 18|Ciclismo 9
+Una marca de zapatos|Nike 39|Adidas 32|Puma 9|Converse 7
+Una marca de carro|Chevrolet 31|Toyota 26|Kia 14|Ford 10
+Una marca de celular|Samsung 36|iPhone(apple) 35|Xiaomi 14
+Una red social|Facebook 32|TikTok 27|Instagram 25|X(twitter) 6
+Algo que tiene pantalla|Celular 38|Televisor(tele) 32|Computadora 19
+Algo que se enchufa|Celular(cargador) 34|Licuadora 17|Televisor(tele) 17|Plancha 13
+Algo que se lava|Ropa 33|Platos 28|Carro 14|Manos 13
+Algo que se dobla|Ropa 46|Papel 23|Sábanas 11|Rodillas 7
+Algo que se corta|Pelo 31|Carne 19|Papel 18|Uñas 15
+Algo que se abre|Puerta 43|Ventana 16|Libro 12|Botella 11
+Algo que se apaga|La luz(luz) 41|El televisor(tele) 19|Una vela(vela) 15|El celular(celular) 11
+Una parte de la cara|Nariz 32|Ojos 30|Boca 22|Cejas 5
+Algo que se pone en la cabeza|Gorra 35|Sombrero 27|Casco 13|Peluca 8
+Una joya|Anillo 36|Collar(cadena) 24|Aretes 22|Pulsera 8
+Una prenda para el frío|Chompa(chaqueta) 38|Bufanda 24|Guantes 17|Gorro 9
+Algo que se usa en la lluvia|Paraguas 57|Botas 17|Impermeable(poncho) 16
+Un color de carro común|Blanco 31|Negro 25|Plomo(gris;plateado) 20|Rojo 13
+Una pizza que siempre piden|Pepperoni 38|Hawaiana 24|Jamón y queso(jamon) 17|Vegetariana 6
+Algo que le pones a una hamburguesa|Queso 32|Lechuga 18|Tomate 15|Salsa de tomate(ketchup) 13
+Algo dulce|Caramelo 28|Chocolate 26|Miel 17|Azúcar 14
+Algo ácido|Limón 68|Vinagre 10|Naranja 7
+Una verdura que odian los niños|Brócoli 41|Cebolla 17|Espinaca 14|Remolacha 10
+Una razón para llorar de alegría|Un nacimiento(bebe;hijo) 34|Una boda(boda) 19|Una graduación(graduacion) 16|Ganar un premio(ganar;loteria) 13
+Algo que da vergüenza|Caerse en público(caerse) 31|Un gas(pedo;eructo) 23|Hablar en público(hablar) 17|El zíper abierto(cierre;ziper) 12
+Algo que asusta en una película de terror|El payaso(payaso) 25|El fantasma(fantasma) 23|La muñeca(muñeca) 21|La oscuridad(oscuridad) 11
+Un instrumento musical|Guitarra 41|Piano 24|Batería 11|Violín 11
+Un baile famoso|Salsa 33|Tango 21|Bachata 15|Ballet 11
+Una película de animación|Toy Story 24|Shrek 22|El Rey León(rey leon) 20|Frozen 14
+Un villano de cine|Joker(guason) 33|Darth Vader 23|Thanos 13|Voldemort 13
+Una maravilla o ruina antigua|Machu Picchu 33|Pirámides(egipto) 28|Coliseo 13|Chichén Itzá(chichen itza) 9
+Un continente|América 34|Europa 25|África 17|Asia 14
+Una bebida para despertarse|Café 72|Energizante(volt;red bull) 11|Té 6
+Algo que hay en una oficina|Computadora 34|Escritorio 20|Papeles 14|Café 10
+Un regalo para un bebé|Ropa 34|Pañales 28|Juguetes(sonajero) 14|Cobija 9
+Algo que se rompe si no lo cuidas|Celular 26|El corazón(corazon;relacion) 24|Vaso(vidrio) 21|La confianza(confianza) 13
+Algo que nadie lee|Términos y condiciones(contrato;terminos) 55|Instrucciones(manual) 26|Periódico 5
+Algo que te piden en una entrevista de trabajo|Experiencia 41|Hoja de vida(curriculum;cv) 27|Inglés 13|Referencias 8

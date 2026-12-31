@@ -1,0 +1,24 @@
+{
+ "name": "Family Feud Ecuador",
+ "short_name": "Feud Ecuador",
+ "lang": "es",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "landscape",
+ "background_color": "#07154f",
+ "theme_color": "#07154f",
+ "icons": [
+  {
+   "src": "icono-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icono-180.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ],
+ "id": "./"
+}

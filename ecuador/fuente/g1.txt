@@ -1,0 +1,75 @@
+Algo que la gente hace apenas se despierta|Ver el celular(celular) 38|Ir al baño(baño) 24|Estirarse 11|Apagar la alarma(alarma) 11|Rezar 7
+Algo que se te pierde en la casa a cada rato|Las llaves(llaves) 33|El control remoto(control) 23|El celular(celular) 18|Las medias(medias) 11|Los lentes(lentes) 8
+Una excusa para no ir al gimnasio|Estoy cansado(cansado;cansancio) 31|No tengo tiempo(tiempo) 28|Me duele algo(dolor) 13|El lunes empiezo(lunes) 12|No tengo plata(plata) 9
+Algo que haces a escondidas|Comer 31|Llorar 18|Fumar 15|Ver el celular del otro(celular) 13|Dormir en el trabajo(dormir) 9
+Algo que la gente finge|Estar bien(felicidad;estar feliz) 28|Estar enfermo(enfermo) 24|Tener plata(plata;dinero) 18|Entender(entender) 11|Sorpresa 6
+Un animal que le da miedo a mucha gente|Culebra(serpiente) 34|Araña 21|Rata(raton) 17|Cucaracha 13|Tiburón 7
+Algo que se hace con los ojos cerrados|Dormir 38|Besar 25|Rezar 15|Estornudar 9|Soñar 6
+Un motivo para llamar a tu mamá|Una receta(receta;cocinar) 26|Saludar(ver como esta) 24|Pedir plata(plata;dinero) 18|Estás enfermo(enfermo) 15|Un consejo(consejo) 10
+Algo que hacemos frente al espejo|Peinarnos(peinar) 29|Maquillarnos(maquillar) 19|Sacar granos(granos) 16|Foto(selfie) 14|Hablar solos(hablar) 9|Bailar 5
+Algo que hay en una cartera de mujer|Labial 27|Celular 19|Billetera(plata) 17|Espejo 13|Llaves 11|Papel(pañuelos) 6
+Algo que siempre lleva un hombre en los bolsillos|Billetera 32|Llaves 25|Celular 24|Monedas(plata) 11
+Un regalo que nadie quiere recibir|Medias 33|Ropa fea(ropa) 18|Jabón(desodorante) 14|Taza 11|Nada(nada) 8|Adornos 6
+Algo que haces cuando no puedes dormir|Ver el celular(celular) 39|Contar ovejas(ovejas) 17|Ver televisión(tele) 13|Comer 11|Leer 9
+Algo que se pone de más en una mentira|Detalles 27|Cara de inocente(cara) 19|Testigos(amigos) 15|Lágrimas(llorar) 13|Una enfermedad(enfermedad) 11
+Una parte del cuerpo que se golpea siempre en la noche|Dedo chiquito del pie(dedo;pie) 55|Rodilla 17|Canilla(pierna) 13|Cabeza 8
+Una película que todo el mundo ha visto|Titanic 34|Mi pobre angelito(angelito) 16|El Rey León(rey leon) 15|Harry Potter 11|Rápidos y furiosos(rapidos y furiosos) 9|Avatar 6
+Un superhéroe famoso|Superman 27|Spider-Man(hombre araña;spiderman) 26|Batman 21|Iron Man 9|Mujer Maravilla 7
+Un cantante o grupo que conocen los papás y los hijos|Michael Jackson 27|Shakira 22|Queen 14|Los Beatles(beatles) 13|Luis Miguel 11|ABBA 4
+Un artista de música urbana|Bad Bunny 31|Daddy Yankee 25|Karol G 15|J Balvin 10|Don Omar 9
+Un futbolista famoso de todos los tiempos|Messi 32|Maradona 21|Pelé 18|Cristiano Ronaldo(cristiano;ronaldo) 17|Ronaldinho 6
+Una selección que siempre es favorita en el Mundial|Brasil 36|Argentina 24|Alemania 14|Francia 14|España 7
+Un país al que sueñas viajar|Italia 22|España 19|Francia(paris) 17|Japón 14|Estados Unidos 13|Egipto 5
+Una ciudad famosa del mundo|París 30|Nueva York 27|Roma 14|Londres 11|Tokio 8
+Un monumento o lugar famoso del mundo|Torre Eiffel 32|Machu Picchu 18|Estatua de la Libertad(estatua) 15|Pirámides de Egipto(piramides) 13|Coliseo romano(coliseo) 9|Muralla china(muralla) 6
+Un invento que cambió el mundo|Internet 27|La rueda(rueda) 18|El teléfono(telefono;celular) 18|La luz eléctrica(foco;electricidad) 17|El avión(avion) 9
+Un científico o inventor famoso|Albert Einstein(einstein) 43|Isaac Newton(newton) 17|Marie Curie(curie) 12|Thomas Edison(edison) 11|Galileo 6
+Un pintor famoso|Pablo Picasso(picasso) 30|Leonardo da Vinci(da vinci) 27|Van Gogh 19|Frida Kahlo(frida) 13|Salvador Dalí(dali) 6
+Un planeta del sistema solar que no sea la Tierra|Marte 34|Júpiter 19|Saturno 18|Venus 12|Plutón 7
+Un océano o mar que todos conocen|Pacífico 41|Atlántico 25|Mar Caribe(caribe) 12|Mediterráneo 9|Mar Muerto(muerto) 6
+Un idioma que la gente quiere aprender|Inglés 47|Francés 16|Italiano 11|Portugués 9|Chino(mandarin) 8
+Algo que se hace en un avión|Dormir 32|Ver películas(peliculas) 19|Rezar 15|Mirar por la ventana(ventana) 13|Comer 11
+Algo que te quitan en el aeropuerto|Líquidos(agua;perfume) 34|Tijeras(cuchillo;cortauñas) 23|Comida 17|Zapatos 9|Encendedor 6
+Algo que la gente roba de un hotel|Toallas 33|Jabones(jabon) 24|Shampoo 17|Batas(bata) 9|Esferos 6
+Algo que haces en un ascensor lleno|Mirar los números(numeros;pantalla) 27|Ver el celular(celular) 24|Quedarte callado(callar) 17|Aguantar la respiración(respirar) 12|Saludar 9
+Algo que se pega en la refrigeradora|Imanes 37|Fotos 18|Dibujos de los hijos(dibujos) 16|Lista de compras(lista) 13|Recetas 5|Facturas(planillas) 5
+Algo que quema|El fuego(fuego;candela) 33|El sol(sol) 23|La sopa(sopa;café) 13|La plancha(plancha) 11|El ají(aji) 7
+Algo que es blanco|La nieve(nieve) 22|La leche(leche) 20|El arroz(arroz) 14|Las nubes(nubes) 13|El papel(papel) 11|La paz(paloma) 5
+Algo redondo|Pelota(balon) 32|El mundo(tierra;mundo) 19|La luna(luna) 12|Rueda(llanta) 12|Pizza 9|Moneda 7
+Algo que se infla|Globo 36|Llanta 23|Pelota 15|Colchón 8|El ego(ego) 6
+Algo que tiene dientes pero no muerde|Peinilla 47|Ajo 16|Sierra(serrucho) 13|Tenedor 9|Cierre 5
+Algo que crece y no puedes parar|El pelo(pelo;cabello) 26|Las uñas(uñas) 19|Los hijos(hijos;niños) 18|La barriga(panza;barriga) 14|Las deudas(deudas) 12
+Algo que se cuenta|Dinero 26|Chistes 18|Ovejas 13|Cuentos(historias) 13|Los días(dias) 11|Chismes 8
+Algo que se rompe|Un vaso(vaso;plato) 26|El corazón(corazon) 23|Un huevo(huevo) 12|Una promesa(promesa) 12|El pantalón(pantalon) 8
+Algo que duele|Una muela(muela;diente) 25|El amor(amor;una ruptura) 23|La cabeza(cabeza) 15|Un parto(parto) 14|El dedo chiquito(dedo) 8
+Algo que huele mal|Los pies(pies) 28|La basura(basura) 23|El baño(baño) 13|Un pañal(pañal) 11|Huevo podrido(huevo) 7
+Un lugar donde hay que hacer silencio|Biblioteca 32|Iglesia 25|Hospital 15|Cine 13|Velorio(cementerio) 6
+Un lugar donde siempre hay fila|Banco 34|Hospital(seguro social) 16|Baño de mujeres(baño) 14|Supermercado 14|Aeropuerto 8
+Algo que haces en el banco|Pagar 22|Retirar plata(retirar) 24|Esperar(fila) 22|Depositar 17|Pedir un préstamo(prestamo) 7
+Una razón para llegar tarde a una boda propia|Arrepentimiento(dudas) 27|El tráfico(trafico) 22|El maquillaje(maquillaje;peinado) 19|El vestido(vestido) 14|Quedarse dormido(dormido) 9
+Algo que dice la gente en una boda|¡Que vivan los novios!(vivan los novios) 32|¡Beso, beso!(beso) 23|Qué linda la novia(linda la novia) 18|Acepto 13|¿Cuánto habrá costado?(costado) 7
+Un trabajo peligroso|Policía 26|Bombero 23|Minero 12|Militar 11|Electricista 10|Albañil 7
+Un trabajo que requiere mucha paciencia|Profesor 40|Enfermera 14|Niñera 12|Psicólogo 11|Atención al cliente(cajero;call center) 10
+Algo que un bebé hace todo el día|Llorar 34|Dormir 27|Comer 17|Ensuciar el pañal(caca) 13
+Algo que hacen los perros|Ladrar 34|Morder 15|Mover la cola(cola) 13|Dormir 11|Comer 9|Orinar en todo lado(orinar) 9
+Algo que hacen los gatos|Dormir 31|Maullar 21|Cazar ratones(ratones) 14|Arañar(aruñar) 13|Botar cosas(botar) 9|Ignorarte 6
+Una fruta roja|Manzana 38|Frutilla 32|Sandía 9|Cereza 9|Tomate 5
+Una comida internacional que le gusta a todos|Pizza 38|Hamburguesa 22|Sushi 11|Tacos 11|Pasta(espagueti) 8
+Algo que le pones a una pizza|Queso 28|Pepperoni(peperoni) 23|Jamón 17|Piña 13|Champiñones(hongos) 9
+Un sabor de helado|Chocolate 33|Vainilla 21|Frutilla 16|Ron pasas 10|Mora 8|Coco 5
+Algo que se hace en un cumpleaños|Soplar las velas(velas) 30|Comer pastel(pastel;torta) 23|Cantar 17|Abrir regalos(regalos) 13|Morder el pastel(mordida) 7
+Algo que un ladrón se lleva de una casa|Televisor(tele) 31|Joyas 24|Dinero(plata) 18|Computadora(laptop) 14|Celular 6
+Algo que haces si ves un fantasma|Correr 38|Gritar 23|Rezar 15|Desmayarme 9|Grabarlo(grabar) 7
+Una razón para despertarte a medianoche|Ir al baño(baño;orinar) 44|Un ruido(ruido) 17|Una pesadilla(pesadilla) 13|Hambre(sed) 11|El bebé(bebe) 7
+Una frase para terminar con alguien|No eres tú, soy yo(no eres tu) 44|Necesito un tiempo(tiempo) 25|Mejor seamos amigos(amigos) 14|Ya no te amo(no te amo) 8
+Un lugar para una primera cita|Cine 28|Restaurante 24|Cafetería(cafe) 20|Parque 14|Heladería(helado) 5
+Algo que revisas en una primera cita|Los zapatos(zapatos) 21|La sonrisa(dientes;sonrisa) 24|El olor(perfume;olor) 17|La ropa(ropa) 13|Si paga(paga;cuenta) 12|El anillo(anillo) 5
+Algo que hacen las parejas después de años de casados|Pelear 24|Dormir separados(dormir) 16|Ver televisión(tele) 17|Roncar 16|Engordar 13
+Algo que la gente jura que va a dejar|Fumar 27|El alcohol(tomar;alcohol) 23|Los dulces(dulces;azucar) 17|Al novio tóxico(ex;toxico) 14|El celular(celular;redes) 10
+Algo que suena y te molesta|La alarma(despertador;alarma) 33|Los ronquidos(ronquidos) 21|Un mosquito(mosquito) 17|El teléfono(telefono) 9|Alguien masticando(masticar) 8
+Algo que haces mientras hablas por teléfono|Caminar 39|Dibujar(rayar) 21|Cocinar 11|Comer 8|Ver la tele(tele) 7
+Algo que la gente hace y dice que no|Hablar solo 22|Chismear 21|Comerse los mocos(mocos) 18|Orinar en la piscina(piscina) 17|Stalkear al ex(ex) 14
+Algo que se hace en el baño además de lo obvio|Ver el celular(celular) 41|Cantar 19|Leer 14|Pensar 10|Llorar 6
+Un aparato que no puede faltar en la cocina|Cocina(estufa) 29|Refrigeradora(refri) 27|Licuadora 19|Microondas 13|Arrocera(olla arrocera) 6
+Un personaje de Disney|Mickey Mouse(mickey) 38|Donald(pato donald) 14|Simba 11|La Sirenita(ariel) 10|Elsa 9|Blancanieves 7
+Una caricatura de los años ochenta o noventa|Los Pitufos(pitufos) 21|Dragon Ball(goku) 21|Los Thundercats(thundercats) 16|He-Man 14|Los Caballeros del Zodiaco(caballeros del zodiaco) 13|Tom y Jerry 8

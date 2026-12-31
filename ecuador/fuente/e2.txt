@@ -1,0 +1,89 @@
+Algo que había en las casas de antes y ya casi no se ve|Teléfono fijo(telefono) 28|Tocadiscos(radiola) 17|Máquina de coser(maquina) 15|Tele con perillas(television) 13|Enciclopedia(libros) 9|Piedra de moler 8
+Algo que comprabas con sucres|Pan 27|Caramelos(dulces) 21|Cola(gaseosa) 16|El pasaje(pasaje;bus) 14|Helado(bolo) 11
+Algo que recuerda la gente de la dolarización|El sucre(los sucres) 30|Los bancos cerrados(feriado bancario;bancos) 24|Todo subió(precios) 16|Mahuad 13|Los migrantes(migracion) 9
+Un juego de la calle de cuando eras niño|Las escondidas(escondidas) 23|Las quemadas(quemados) 17|Fútbol(indor;pelota) 16|Rayuela 14|Trompo 12|Las cogidas(cogidas) 8
+Un juguete de antes|Trompo 27|Bolas(canicas) 20|Muñeca de trapo(muñeca) 15|Yoyo 12|Cometa 10|Carro de madera(carro) 7
+¿Qué hacías cuando se iba la luz?|Prender una vela(vela) 38|Dormir 16|Contar historias(cuentos) 13|Jugar cartas(cuarenta;cartas) 11|Reclamar a la empresa eléctrica(reclamar) 8|Salir a la calle 6
+Algo que hace un ecuatoriano en un apagón de hoy|Cargar el celular en otro lado(celular) 27|Prender la linterna(linterna) 21|Buscar velas(vela;velas) 17|Quejarse(insultar) 14|Usar generador(generador) 9
+Una canción o artista que ponen al final de toda fiesta|Julio Jaramillo 28|Vicente Fernández(rancheras) 18|San Juanito(sanjuanitos) 13|Don Medardo(cumbias) 13|Segundo Rosero(rocolera) 11
+Un cantante ecuatoriano|Julio Jaramillo 42|Juan Fernando Velasco 17|Fausto Miño 9|Mirella Cesa 8|Gerardo Morán 7|Segundo Rosero 6
+Un ritmo que se baila en una fiesta ecuatoriana|Cumbia 26|Salsa 21|Reguetón 18|San Juanito 13|Merengue 9|Tecnocumbia 5
+Música que escuchan los papás mientras limpian la casa|Rocolera(rocola) 24|Baladas 23|Pasillos(julio jaramillo) 17|Salsa 13|Rancheras 10|Cumbia 6
+¿Qué música se escucha en el bus?|Rocolera(chichera) 27|Cumbia(tecnocumbia) 21|Reguetón 19|Salsa 13|Bachata 9
+Alguien que se sube al bus a vender o pedir|Vendedor de caramelos(caramelos) 38|Cantante(rapero;musico) 21|Vendedor de cremas(medicinas) 12|Predicador(pastor) 9|Ladrón 7
+Algo molesto de viajar en bus|Va lleno(lleno;apretado) 32|Mal olor(olor) 18|Los ladrones(ladrones;robos) 17|Maneja como loco(velocidad) 14|La música alta(musica) 9
+Algo que se le dice al chofer del bus|Gracias 27|En la esquina(esquinita) 24|Pare(pare aquí;parada) 17|Abra la puerta(puerta) 13|Más despacio(despacio) 8
+Algo que lleva colgado o pegado el carro de un ecuatoriano|Un rosario(rosario) 31|La Virgen(virgen;jesus) 21|Zapatitos de bebé(zapatitos) 14|Ambiental(pino) 13|Bandera de su equipo(equipo) 9
+Algo que hace un ecuatoriano en el tráfico|Pitar 41|Insultar(putear) 19|Ver el celular(celular) 14|Comprar algo(comprar) 8|Escuchar música(musica) 7
+Un equipo de fútbol ecuatoriano con mucha hinchada|Barcelona 34|Liga de Quito(liga;ldu) 18|Emelec 14|El Nacional(nacional) 7|Aucas 5|Deportivo Cuenca(cuenca) 4
+Un jugador histórico de la selección ecuatoriana|Antonio Valencia(toño valencia) 24|Enner Valencia(superman) 21|Agustín Delgado(tin delgado) 16|Álex Aguinaga(aguinaga) 14|Iván Kaviedes(kaviedes) 9|Alberto Spencer(spencer) 8
+Un futbolista ecuatoriano de la nueva generación|Moisés Caicedo(caicedo) 39|Kendry Páez(kendry) 17|Willian Pacho(pacho) 17|Piero Hincapié(hincapie) 14|Pervis Estupiñán(pervis) 5
+Un deportista ecuatoriano que no sea futbolista|Jefferson Pérez 32|Richard Carapaz(carapaz) 27|Neisi Dajomes(dajomes) 14|Andrés Gómez 9|Daniel Pintado(pintado) 7|Pancho Segura 3
+¿Qué hace un ecuatoriano cuando gana la selección?|Salir a pitar(pitar) 29|Tomar cerveza(cerveza;chupar) 24|Gritar 17|Abrazar a todos(abrazar) 11|Faltar al trabajo 7
+¿Qué dice un hincha cuando su equipo pierde?|Culpa del árbitro(arbitro) 37|Mal técnico(tecnico) 20|Una mala palabra(mala palabra) 13|El próximo año(proximo año) 12|Jugamos como nunca 7
+Algo que se come o toma en el estadio|Cerveza 32|Sánduche de chancho(sanduche) 19|Papas(papitas) 13|Caldo de salchicha 11|Hornado 8|Chifles 6
+Un deporte de barrio en Ecuador|Fútbol(indor) 40|Ecuavóley(voley) 35|Básquet 9|Atletismo 4
+Algo que hay en una cancha de ecuavóley|Apuestas(plata) 32|Red 23|Pelota(balon) 17|Cerveza 12|Señores gordos 7
+Un juego de cartas o de mesa en familia|Cuarenta 40|Bingo 16|Dominó 11|Monopolio(monopoly) 10|Uno 9|Parchís 5
+Algo que se grita jugando cuarenta|Caída 39|Limpia 26|Caída y limpia 14|Ronda 11
+Una playa a la que van los ecuatorianos en feriado|Salinas 28|Atacames 23|Montañita 19|Playas(general villamil) 10|Manta 8|Canoa 4
+Algo que llevas a la playa|Protector solar(bloqueador) 28|Terno de baño(traje de baño) 21|Cerveza(bielas) 15|Toalla 13|Parlante 9|Parasol(sombrilla) 5
+Una ciudad ecuatoriana para vacacionar en la Sierra|Cuenca 32|Baños 30|Quito 12|Otavalo 11|Loja 5
+¿Qué haces en Baños de Agua Santa?|Ir a las cascadas(cascada;pailon del diablo) 26|Las termas(termas;piscinas) 21|Columpio(casa del arbol) 15|Comer melcocha(melcocha) 13|Salto del puente(puenting) 12|Visitar a la Virgen(basilica) 5
+Algo por lo que es famosa Cuenca|El Barranco(rio;rios) 19|La catedral(catedral;iglesias) 28|Sombreros de paja toquilla(sombreros) 16|El acento cantado(acento) 15|El Cajas(cajas) 10|El Mote(mote) 6
+Algo que haces en Guayaquil|Ir al Malecón(malecon) 38|Subir Las Peñas(las peñas) 18|Comer encebollado(encebollado) 14|Sudar(morir de calor) 12|Ver iguanas(parque de las iguanas) 9
+Algo que haces en Quito|Ir al Centro Histórico(centro historico) 29|La Mitad del Mundo(mitad del mundo) 24|Subir al teleférico(teleferico) 14|Ir al Panecillo(panecillo) 12|La Ronda(ronda) 9
+Un animal de las Galápagos|Tortuga 44|Iguana(iguana marina) 18|Lobo marino(lobos) 13|Piquero de patas azules(piquero) 13|Pingüino 4
+Un volcán de Ecuador|Cotopaxi 35|Chimborazo 24|Tungurahua 17|Pichincha(guagua pichincha) 11|Cayambe 5|Sangay 4
+Un animal típico de los Andes ecuatorianos|Llama 28|Cóndor 26|Cuy 17|Alpaca 10|Oso de anteojos(oso) 9|Venado 4
+Algo que ves en la Amazonía ecuatoriana|Monos(mono) 24|Ríos(rio) 19|Selva(arboles) 17|Serpientes(culebra;boa) 14|Mosquitos 11|Tucanes(loros;guacamayo) 8
+Algo que Ecuador exporta al mundo|Banano(guineo) 34|Camarón 21|Flores(rosas) 16|Petróleo 13|Cacao(chocolate) 10|Atún 3
+Un recuerdo que compra un turista en Otavalo|Poncho 28|Saco de lana(saco;chompa) 21|Bufanda 14|Pulsera(collares) 13|Sombrero 10|Hamaca 6
+¿Qué le presumes de Ecuador a un extranjero?|Las Galápagos(galapagos) 32|La comida(comida) 29|La Mitad del Mundo(mitad del mundo) 13|Las playas(playas) 10|La gente(gente) 7
+Algo que mete en la maleta un ecuatoriano que viaja a ver a su familia|Comida(comida congelada) 27|Queso 15|Panela(machica) 12|Manicho(chocolates) 12|Hornado(cuy) 11|Ají 7
+País al que migró algún familiar tuyo|Estados Unidos 45|España 29|Italia 9|Chile 5|Canadá 3
+Un personaje de la historia ecuatoriana|Eloy Alfaro 27|Simón Bolívar(bolivar) 21|Manuela Sáenz 15|Atahualpa 13|Eugenio Espejo 10|Abdón Calderón 7
+Una leyenda ecuatoriana|La Dama Tapada(dama tapada) 27|Cantuña 23|El Padre Almeida(padre almeida) 15|El Duende(duende) 10|La Llorona(llorona) 9|El Gallo de la Catedral 4
+Algo que salía en la tele ecuatoriana de antes|Mis adorables entenados(entenados) 24|Haga negocio conmigo(polo baquerizo) 24|Vivos 16|Pasado y confeso 11|El Chavo(chavo) 9
+Un canal de televisión ecuatoriano|Ecuavisa 31|Teleamazonas 24|TC Televisión(tc) 17|Gamavisión(gamatv) 9|RTS(telesistema) 8|Canal Uno 4
+Una razón por la que vas al Municipio o a una oficina pública|Pagar el predio(impuestos) 29|Sacar la cédula(cedula;registro civil) 24|Matricular el carro(matricula) 17|Sacar un permiso(permiso) 11|Reclamar 7
+Algo que te piden en cualquier trámite|Copia de la cédula(cedula) 48|Planilla de luz(planilla) 17|Papeleta de votación(papeleta) 15|Foto carné(foto) 7|Volver mañana 5
+Algo que haces en una fila larga|Ver el celular(celular) 39|Quejarse(quejarte) 19|Conversar(hablar) 16|Colarse(meterse) 13
+Algo que se compra en el mercado|Verduras(legumbres) 31|Frutas 23|Carne 14|Papas 10|Flores 6|Hierbas(yerbas) 5
+¿Qué le pides a la casera del mercado?|La yapa(yapa) 47|Rebaja(descuento) 28|Fiado(que me fie) 9|Que esté fresco(fresco) 6
+Algo que hacía tu papá con la plata del diario|Dejarla en la mesa(mesa) 28|Guardarla(ahorrar) 17|Dársela a tu mamá(mama) 24|Contarla(contar) 13|Quejarse 8
+¿En qué se va el décimo tercero?|Regalos(navidad) 32|Deudas 28|Comida(cena) 12|Ropa 10|Viaje 7
+Un gasto que odia pagar un ecuatoriano|La luz(planilla de luz) 25|El arriendo(arriendo) 21|El SRI(impuestos) 19|Multas(la multa) 13|La pensión del colegio(pension) 10
+Un gasto en el que nunca duda|Comida 32|Cerveza(trago) 20|La mamá(regalo de mama) 13|Fútbol(entradas) 11|Los hijos(hijos) 11
+Una marca o cadena ecuatoriana que todos conocen|Supermaxi 26|La Favorita(favorita) 18|Pilsener 16|Güitig 12|Tía 11|Pronaca 6
+Un lugar donde compras ropa barata|La Bahía(bahia) 34|Ipiales 17|Internet(shein;temu) 16|El mercado(mercado) 11|Atuntaqui 10
+Una app que usas todos los días en Ecuador|WhatsApp 41|TikTok 20|Facebook 13|Instagram 11|Banco(deuna;app del banco) 6
+¿Qué manda una tía por WhatsApp?|Piolines de buenos días(buenos dias) 36|Cadenas(cadena) 26|Oraciones(biblia) 13|Memes 9|Noticias falsas 7
+Algo que haces antes de salir de casa|Persignarte(la bendicion;rezar) 22|Ver si llevas llaves(llaves) 23|Buscar el celular(celular) 20|Bañarte(ducha) 14|Apagar las luces(luces) 9
+Algo que te dice tu mamá cuando sales|Abrígate(ponte saco;saco) 27|Me avisas cuando llegues(avisas) 25|Dios te bendiga(bendicion) 20|No vengas tarde(tarde) 15|¿Con quién vas? 6
+Algo que tomaban de lonchera los niños|Pan con queso(sanduche;pan) 28|Jugo 21|Guineo(fruta) 17|Galletas 14|Yogur 9|Colada 4
+Algo que hacían en la escuela los lunes|Minuto cívico(himno;cantar el himno) 45|Revisar las uñas(uñas) 18|Formarse(formacion) 17|Pedir los deberes(deberes) 11
+¿Qué pedían en la lista de útiles?|Cuadernos 32|Papel higiénico 17|Pinturas(colores) 15|Pega(goma) 11|Lápices(lapiz) 10|Resma de papel(resma) 6
+Una materia que más costaba en el colegio|Matemáticas 50|Física 14|Química 14|Inglés 12|Historia 3
+Un castigo en la escuela de antes|Reglazo(regla) 34|Pararse en la esquina(esquina) 20|Jalón de patillas(patillas;orejas) 17|Sin recreo(recreo) 12|Escribir cien veces(planas) 10
+Algo que se hacía cuando te fugabas del colegio|Ir al parque(parque) 24|Jugar billar(billar) 21|Ir al cine(cine) 14|Jugar videojuegos(videojuegos) 14|Verte con el novio(novio;novia) 12
+Algo que se compra en el bar del colegio|Empanada 22|Papas(papitas) 21|Cola(gaseosa) 17|Sánduche 13|Bolo(helado) 11|Chicle 5
+Un trabajo que todo papá quería para su hijo|Médico(doctor) 38|Abogado(doctor en leyes) 20|Ingeniero 19|Militar(policia) 9|Futbolista 5
+Alguien a quien le dicen "licenciado", "ingeniero" o "doctor" aunque no sea|El jefe(jefe) 30|El político(politico) 19|El abogado(abogado) 15|El profesor(profesor) 13|El guardia(guardia) 9
+Una excusa para faltar al trabajo|Estoy enfermo(enfermo) 45|Dolor de barriga(barriga) 14|Hijo enfermo(hijo) 13|Trámite(cita medica) 11|Se murió mi abuelita(abuelita) 9
+Algo que siempre pasa en la fiesta de Navidad de la empresa|Alguien se emborracha(borracho) 34|Amigo secreto 22|Bailan 14|Hablan mal del jefe(jefe) 11|Un romance(romance) 9
+Un regalo típico del amigo secreto|Taza(jarro) 27|Medias 18|Chocolates 16|Billetera 11|Loción(perfume) 10|Portarretrato 6
+¿Qué hace alguien cuando llega visita sin avisar?|Limpiar rápido(limpiar;arreglar) 34|Esconderse(no abrir) 22|Hacer café(cafe) 17|Aumentar agua a la sopa(sopa) 13|Mandar a la tienda(tienda) 8
+Algo que ofreces a una visita|Café 37|Cola(gaseosa) 18|Pan 13|Agüita 11|Jugo 9
+Algo que hay en la sala de la abuelita|Fotos de la familia(fotos) 26|Muebles con plástico(muebles;plastico) 20|Imagen de un santo(virgen;santo;corazon de jesus) 19|Adornos de porcelana(adornos) 15|Tapetes 11
+Un santo o virgen a quien le reza el ecuatoriano|Virgen del Quinche(quinche) 27|Virgen de El Cisne(cisne) 23|Divino Niño 14|San Antonio 11|Jesús del Gran Poder(gran poder) 9|Hermano Gregorio 6
+Algo que da mala suerte|Pasar debajo de una escalera(escalera) 24|Gato negro 23|Romper un espejo(espejo) 19|Regar la sal(sal) 16|Barrer los pies(barrer) 9
+Algo que "te da" si sales mojado o desabrigado|Gripe 33|Pasmo(aire) 25|Pulmonía 14|Dolor de cabeza 9|Tos 8
+Algo que llevan siempre las mamás en la cartera|Papel higiénico(papel) 23|Pañuelos 13|Pastillas(medicina) 21|Labial(pintalabios) 14|Monedero(plata) 12|Caramelos 8
+Un sonido típico de la mañana en un barrio ecuatoriano|El gallo(gallo) 24|El carro del gas(gas) 27|Perros ladrando(perros) 15|El vendedor de frutas(vendedor) 13|Pitos de carros(pitos) 9
+Algo que se anuncia con parlante en la calle|Gas 27|Frutas(fruta;naranjas) 23|Pan 14|Compro fierro viejo(chatarra) 14|Escobas 7
+Un trabajo de la calle de antes que casi desapareció|Afilador de cuchillos(afilador) 27|Lustrabotas(betunero) 22|Heladero con campanita(heladero) 14|Fotógrafo de parque(fotografo) 13|Lechero 11
+Algo que hacían los enamorados de antes|Cartas(escribir cartas) 33|Serenata(serenatas) 26|Pedir permiso al papá(permiso) 14|Ir al parque(parque) 11|Llamar al fijo(telefono) 8
+Algo que hacen los enamorados de ahora|Chatear(whatsapp) 33|Ir al cine(cine) 16|Subir fotos(fotos) 15|Ver Netflix(netflix) 14|Revisar el celular(celular) 11
+Una cosa por la que se pone celoso un ecuatoriano|El celular(mensajes) 30|El ex 25|Los amigos(amigos) 13|Un like(likes) 12|La ropa(ropa) 9
+Algo que haces cuando terminas con tu pareja|Llorar 28|Tomar(chupar;beber) 24|Escuchar pasillos(musica;julio jaramillo) 16|Bloquear 14|Salir con amigos(amigos) 9

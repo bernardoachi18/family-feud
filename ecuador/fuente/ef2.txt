@@ -1,0 +1,7 @@
+Algo que llevas a una reunión donde "cada uno pone algo"|Bebidas(cola;cerveza) 34|Chifles o papas(chifles;papas) 24|Hielo 17|Nada 13
+Un helado ecuatoriano o de tu infancia|Pingüino 36|Helado de Salcedo(salcedo) 23|Bolo 17|Casero(cassero) 12
+Algo que se hace con maíz|Humitas(humita) 27|Tostado 23|Chicha 17|Canguil 16
+Algo que acompaña una fritada|Mote 35|Maduro 21|Tostado 18|Tortillas(llapingachos) 14
+Algo que nunca falta en un partido de barrio|Cerveza 30|Pelea(pelear) 24|El árbitro comprado(arbitro) 17|Aguateros(agua) 11
+Un lugar donde se reúnen los jubilados|El parque(parque) 45|La iglesia(iglesia) 18|El banco(banco) 14|La peluquería(peluqueria) 8
+Algo que hace un ecuatoriano en Nueva York o Madrid|Trabajar 38|Extrañar(llorar) 21|Mandar plata(remesas) 20|Buscar encebollado(comida;encebollado) 12

@@ -59,7 +59,7 @@ header,.row,.bar{display:flex;gap:10px;align-items:center}header span{flex:1}
 .mid .go1{padding:10px 20px}
 .buzz{width:clamp(72px,10vw,112px);height:clamp(72px,10vw,112px);border-radius:50%;padding:0;font:400 clamp(40px,6vw,66px)/1 var(--d);background:radial-gradient(circle at 40% 28%,#ff8a80,var(--red) 45%,#8d0a10);border:5px solid #fff;box-shadow:0 7px 0 #1a3fae}
 .buzz:active{transform:translateY(5px);box-shadow:0 2px 0 #1a3fae}
-#big{position:fixed;inset:0;display:none;pointer-events:none;z-index:9;align-items:center;justify-content:center;gap:2.5vw;background:#050b2cb3;text-align:center}
+#big{position:fixed;inset:0;display:none;touch-action:none;z-index:9;align-items:center;justify-content:center;gap:2.5vw;background:#050b2cb3;text-align:center}
 #big.go{display:flex}
 #big i{width:min(29vw,62vh);height:min(33vw,70vh);font-size:min(29vw,62vh);line-height:1;color:var(--red);background:#fff;border-width:min(1.8vw,18px);border-color:var(--red);border-radius:2vw;animation:slam .28s cubic-bezier(.2,1.5,.5,1)}
 @keyframes slam{from{transform:scale(2.6);opacity:0}}
@@ -161,9 +161,13 @@ const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().re
 let ac;
 function tone(f,at,len,type,v){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,ac.currentTime+at);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+at+len);o.connect(g).connect(ac.destination);o.start(ac.currentTime+at);o.stop(ac.currentTime+at+len)}
 function snd(k){if(S.mute)return;try{ac=ac||new AudioContext();ac.resume();if(k==='ok'){tone(880,0,.5,'triangle',.4);tone(1318,.09,.7,'triangle',.35)}else if(k==='no'){tone(130,0,.75,'sawtooth',.3);tone(98,0,.75,'square',.2)}else if(k==='tick')tone(1000,0,.09,'square',.12);else if(k==='time'){tone(440,0,.25,'square',.2);tone(330,.27,.45,'square',.2)}else if(k==='go')[392,523,784].forEach((f,i)=>tone(f,i*.08,.35,'triangle',.3));else if(k==='rob')[330,392,494,659].forEach((f,i)=>tone(f,i*.09,.4,'sawtooth',.14));else[523,659,784,1046].forEach((f,i)=>tone(f,i*.12,.5,'triangle',.35))}catch{}}
-let bt;
-function big(n){const b=$('big');b.innerHTML='<i>X</i>'.repeat(n);b.className='go x'+n;clearTimeout(bt);bt=setTimeout(()=>b.className='',1500)}
-function splash(cls,h,p,ms,k){const b=$('big');b.innerHTML=`${k==='rob'&&S.mc?'<img src="host-medio.webp" alt="">':''}<div><h2>${esc(h)}</h2><p>${esc(p)}</p></div>`;b.className='go rob '+cls;clearTimeout(bt);bt=setTimeout(()=>b.className='',ms);snd(k)}
+// Al cerrarse un anuncio se ignoran los toques un instante, para que no caigan en lo que queda debajo
+let bt,lock=0;
+const hush=()=>{clearTimeout(bt);const b=$('big');if(b.className)lock=performance.now()+400;b.className=''};
+addEventListener('click',e=>{if(performance.now()<lock&&e.isTrusted){e.stopPropagation();e.preventDefault()}},true);
+
+function big(n){const b=$('big');b.innerHTML='<i>X</i>'.repeat(n);b.className='go x'+n;clearTimeout(bt);bt=setTimeout(hush,1500)}
+function splash(cls,h,p,ms,k){const b=$('big');b.innerHTML=`${k==='rob'&&S.mc?'<img src="host-medio.webp" alt="">':''}<div><h2>${esc(h)}</h2><p>${esc(p)}</p></div>`;b.className='go rob '+cls;clearTimeout(bt);bt=setTimeout(hush,ms);snd(k)}
 let after=null;
 // El anfitrión habla y espera a que toquen el botón
 function inter(h,lines,label,next){if(!S.mc)return;clearTimeout(bt);after=next||null;const b=$('big');b.innerHTML=`<img src="host-medio.webp" alt=""><div class="says"><h2>${esc(h)}</h2>${lines.length>1?`<ul>${lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:`<p>${esc(lines[0])}</p>`}<button id="go" class="go1">${label||'Continuar'}</button></div>`;b.className='go inter';$('go').focus({preventScroll:true})}
@@ -195,7 +199,7 @@ function fly(i,from){const a=$('s'+i),b=document.querySelector('.pot');if(!a||!b
   e.animate([{transform:`translate(${sx}px,${sy}px) scale(.5)`,opacity:0},{transform:`translate(${sx}px,${sy-20}px) scale(1.5)`,opacity:1,offset:.35},{transform:`translate(${dx}px,${dy}px) scale(.8)`,opacity:1}],{duration:850,delay:250,easing:'ease-in-out',fill:'both'}).onfinish=()=>{e.remove();if(!b.isConnected)return;
     b.animate([{transform:'scale(1.35)'},{transform:'none'}],{duration:350});const t0=performance.now();(function f(t){const k=Math.min(1,Math.max(0,(t-t0)/400));b.textContent=Math.round(from+(to-from)*k);if(k<1)requestAnimationFrame(f)})(t0)}}
 const shake=()=>{if(!calm.matches)$('app').animate([0,-14,12,-9,6,0].map(x=>({transform:`translateX(${x}px)`})),{duration:420})};
-function pause(){unhold();hold=setTimeout(()=>{hold=0;snd('win');draw()},1900)}
+function pause(){unhold();hold=setTimeout(()=>{hold=0;lock=performance.now()+400;snd('win');draw()},1900)}
 const confetti=()=>`<div class="conf" aria-hidden="true">${Array.from({length:36},(_,i)=>`<i style="left:${(i*37)%100}%;animation-delay:${(i*13%30)/10}s;background:${['#ffc81f','#ff7a1a','#e01f26','#fff'][i%4]}"></i>`).join('')}</div>`;
 
 // Reglas de la ronda
@@ -294,7 +298,7 @@ function scores(){const R=S.rounds.length,row=(l,a,b,i)=>`<tr class="${i===S.vie
   sheet(`<h2>Puntaje</h2><table><tr><th></th><th>${esc(S.names[0])}</th><th>${esc(S.names[1])}</th></tr>${S.rounds.map((q,i)=>row(`Ronda ${i+1}${S.mult[i]>1?' (doble)':''}`,...[0,1].map(t=>q.won===null?'–':rpts(i,t)),i)).join('')}${row('Dinero rápido (triple)',...[0,1].map(t=>S.fast[t].some(x=>x.on)?fpts(t):'–'),R)}<tr class="sum"><th>Total</th><td>${total(0)}</td><td>${total(1)}</td></tr></table><div class="bar"><button type="button" id="sgo" class="go1" data-a="onward">${over()?'Continuar':'Volver al juego'}</button></div>`,null)}
 function stop(){clearInterval(clock);clock=0;late=false}
 const A={
-  undo(){if(!past.length)return;stop();unhold();clearTimeout(st);$('big').className='';S=JSON.parse(past.pop());note='';save();draw()},
+  undo(){if(!past.length)return;stop();unhold();clearTimeout(st);hush();S=JSON.parse(past.pop());note='';save();draw()},
   tab(d){stop();unhold();if($('dlg').open)$('dlg').close();act(()=>S.view=+d.i);if(S.view===S.rounds.length+1&&total(0)!==total(1))snd('win')},
   onward(){const go=over();$('dlg').close();if(go)A.adv({i:S.view+1})},
   adv(d){const v=+d.i,R=S.rounds.length;if(v<=R){A.tab(d);explain(v)}else if(S.mc)inter('Y el resultado es…',['¡Redoble de tambores!'],'¡Revelar!',()=>A.tab(d));else A.tab(d)},
@@ -325,7 +329,7 @@ const A={
 addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset)});
 $('dlg').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='dt'&&!$('dp').value){e.preventDefault();$('dp').focus()}});
 $('dlg').addEventListener('submit',e=>{e.preventDefault();const f=submit;if(f&&f()===false)return;$('dlg').close()});
-$('big').addEventListener('click',e=>{if(!e.target.closest('#go'))return;$('big').className='';$('big').innerHTML='';const f=after;after=null;if(f)f()});
+$('big').addEventListener('click',e=>{const b=$('big');if(b.classList.contains('inter')){if(!e.target.closest('#go'))return;hush();b.innerHTML='';const f=after;after=null;if(f)f()}else hush()});
 addEventListener('focusin',()=>typed=null);
 $('app').addEventListener('input',e=>{const d=e.target.dataset;if(d.t===undefined&&d.name===undefined)return;if(typed!==e.target.id){push();typed=e.target.id;if($('undo'))$('undo').disabled=false}
   if(d.name!==undefined){S.names[d.name]=e.target.value.trim()||['Equipo A','Equipo B'][d.name];save();return}

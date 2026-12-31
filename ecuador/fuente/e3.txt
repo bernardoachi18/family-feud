@@ -9,7 +9,7 @@ Algo que un costeño no aguanta en la Sierra|El frío(frio) 57|La altura(soroche
 Algo que un serrano no aguanta en la Costa|El calor(calor) 55|Los mosquitos(mosquitos) 24|El ruido(ruido;bulla) 9|La humedad(humedad;sudar) 6
 Algo que se lleva siempre puesto en Quito|Chompa(saco;chaqueta) 44|Paraguas(sombrilla) 19|Bufanda 14|Gorra(gorro) 8|Protector solar(bloqueador) 5
 ¿Qué hace un guayaquileño cuando hace mucho calor?|Prender el aire(aire;ventilador) 34|Bañarse(ducha) 21|Tomar cerveza(cerveza;bielas) 16|Quejarse 11|Ir a la playa(playa) 10
-Algo que se dice en Ecuador para pedir un favor|No sea malito(malito) 39|Porfa(por favor) 21|Dame pasando(dame) 15|Un favorcito(favorcito) 13|De una 4
+Algo que se dice en Ecuador para pedir un favor|No sea malito(malito) 39|Porfa(porfavor;por favor) 21|Dame pasando(dame) 15|Un favorcito(favorcito) 13|De una 4
 ¿Qué pregunta un ecuatoriano antes de comprar?|¿Cuánto cuesta?(cuanto;a como) 41|¿Y lo menos?(rebaja;lo menos) 32|¿Tiene en otro color?(color;talla) 9|¿Es original?(original) 8
 Algo que se hace en familia los domingos|Almorzar afuera(comer afuera;almuerzo) 30|Ir a misa(misa) 21|Visitar a la abuelita(abuelita;abuela) 18|Ver fútbol(futbol) 12|Dormir 9
 ¿Dónde guarda la plata un ecuatoriano que no confía en el banco?|Bajo el colchón(colchon) 46|En el sostén(sosten;brasier) 17|En un chanchito(alcancia) 12|Entre la ropa(ropa;closet) 11|En un tarro(tarro) 7

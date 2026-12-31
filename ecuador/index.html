@@ -144,8 +144,13 @@ td,th{font-weight:400;padding:6px;border-bottom:2px solid #2a4bb0;text-align:end
 .sons{margin:0 0 14px}.sons div{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.sons span{flex:1 1 180px}
 @media(max-width:620px){#big.inter img{height:52vh;bottom:-13vh;left:-6vw}}
 .withmc.menu .logo::after{content:'';display:block;height:14px;margin:.28em auto 0;width:70%;border-radius:7px;background:linear-gradient(90deg,#ffd400 0 50%,#0a4bd6 50% 75%,#e01f26 75%);box-shadow:0 0 0 3px #fff}.withmc.menu .logo{font-size:clamp(38px,6.6vw,92px)}
-.num.wide{width:auto;display:block}.say{flex:none;font-size:clamp(17px,1.9vw,24px)!important;padding:12px 16px}.pick .none{margin-top:0}.q{text-wrap:balance}
-@media(max-width:620px){.mid{flex-wrap:wrap}}
+.num.wide{width:auto;display:block}.ask{display:flex;gap:10px;align-items:center;margin:0}.ask input{flex:1;font:400 clamp(22px,2.6vw,34px)/1.1 var(--d);min-height:62px;border:4px solid var(--c1,var(--or));border-radius:14px;padding:6px 18px}.ask .go1{padding:12px 30px}
+.ask.no{background:#fff;color:var(--navy);border-radius:14px;padding:8px 14px;flex-wrap:wrap}.ask.no p{flex:1 1 240px;margin:0;font:400 clamp(20px,2.3vw,30px)/1.15 var(--d)}.ask.no p b{color:var(--red);font-weight:400}.ask.no button{color:#fff}.ask.no .none{width:auto;margin:0;color:var(--red);min-height:52px}.ask.no .main{color:var(--navy)}
+.typed .buzz,.play:has(.ask) .buzz{width:clamp(64px,8vw,92px);height:clamp(64px,8vw,92px)}.play:has(.ask) .marks i{width:clamp(48px,6.6vw,78px);height:clamp(50px,7vw,82px);font-size:clamp(40px,5.8vw,66px)}.play:has(.ask) .mid{min-height:0}
+.play:has(.ask) .fast p{display:none}.play:has(.ask) .cell{min-height:40px}.play:has(.ask) .ring{width:clamp(64px,7vw,88px);height:clamp(64px,7vw,88px)}
+.keys{overflow:hidden}.keys #app{min-height:0;padding-block:6px;overflow:hidden}.keys header,.keys .pot,.keys .line,.keys .sub,.keys .fm h1,.keys .fast p{display:none}.keys .play{gap:6px;padding:0}.keys .q{font-size:22px}.keys .frame{padding:6px 14px;border-width:6px;border-radius:26px;gap:4px;min-height:0}.keys .slots{grid-template-rows:repeat(var(--r),minmax(30px,1fr));gap:5px 8px}.keys .slot{min-height:30px;font-size:21px;padding-block:0}.keys .cell{min-height:26px}.keys .cell button{font-size:17px}.keys .marks i{width:42px!important;height:44px!important;font-size:36px!important}.keys .buzz{width:56px!important;height:56px!important;font-size:32px}.keys .ring{width:56px;height:56px}.keys .ring b{font-size:22px}.keys .ring small{display:none}.keys .who>b{font-size:26px;margin:0}.keys .who p{font-size:17px}.keys .ask input{min-height:50px}.pick .none{margin-top:0}.q{text-wrap:balance}
+@media(max-width:620px){.play:has(.ask) .fm h1{font-size:22px}.play:has(.ask) .cell{min-height:36px}.play:has(.ask) .slots{grid-template-rows:repeat(var(--r),minmax(48px,1fr))}.play:has(.ask){gap:6px}.play:has(.ask) .q{font-size:19px}.play:has(.ask) .sub{font-size:15px}.ask input{min-height:52px}.ask button{min-height:48px;padding:8px 14px!important}.mid{flex-wrap:wrap}.ask{flex-wrap:wrap}.ask input{flex:1 1 180px}}
+@media(max-height:680px) and (min-width:621px){.play:has(.ask) .slots{grid-template-rows:repeat(var(--r),minmax(40px,1fr))}.play:has(.ask) .slot{min-height:40px}.ask input{min-height:52px}.play:has(.ask){gap:7px;padding-top:4px}.play:has(.ask) .frame{padding-block:5px 9px;gap:5px}.play:has(.ask) .fast p{display:none}}
 @media(max-height:640px) and (min-width:621px){.menu .logo{font-size:52px!important}}
 </style></head><body>
 <link rel="preload" as="image" href="../host-medio.webp">
@@ -171,18 +176,30 @@ let spare=0;const unhold=()=>{clearTimeout(hold);clearTimeout(spare);hold=0};
 let used={r:[],f:[]};try{used=JSON.parse(localStorage.getItem(KEY+'-usadas'))||used}catch{}
 function pull(k,n){let left=[...Array(n).keys()].filter(i=>!used[k].includes(i));if(!left.length){used[k]=[];left=[...Array(n).keys()]}
   const i=left[Math.floor(Math.random()*left.length)];used[k].push(i);try{localStorage.setItem(KEY+'-usadas',JSON.stringify(used))}catch{}return i}
-const unpack=c=>({q:c[0],a:c[2].map(([t,p,al])=>({t,p,al:al||[]}))});
+let known={};try{known=JSON.parse(localStorage.getItem(KEY+'-aprendidas'))||{}}catch{}
+const unpack=c=>({q:c[0],a:c[2].map(([t,p,al])=>({t,p,al:[...al||[],...known[c[0]]?.[t]||[]],ns:c[3]||0}))});
+// lo que el anfitrión acepta a mano se reconoce solo la próxima vez
+function learn(q,a,v){if(!v||norm(v).length<2)return;const k=(known[q]??={})[a.t]??=[];if(!k.includes(v))k.push(v);(a.al??=[]).push(v);try{localStorage.setItem(KEY+'-aprendidas',JSON.stringify(known))}catch{}}
 function deal(v){const c=unpack(BANK.rondas[pull('r',BANK.rondas.length)]),r=S.rounds[v];r.q=c.q;r.n=c.a.length;r.s=Array.from({length:6},(_,i)=>c.a[i]?{...slot(),...c.a[i]}:slot());save()}
 function supply(){const r=S.rounds[S.view];if(r&&!r.q&&r.step==='intro')deal(S.view);if(S.view===S.rounds.length&&!S.f5[0]){S.f5=BANK.rapido[pull('f',BANK.rapido.length)].map(unpack);save()}}
 // ¿lo que dijo el jugador es esta respuesta? Acepta plurales, tildes, errores de dedo y otras formas de decirla
 const plain=x=>x.normalize('NFD').replace(/n\u0303/gi,'ñ').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9ñ ]/g,' ').split(/\s+/).filter((w,i,L)=>w&&(!STOP.has(w)||L.every(z=>!z||STOP.has(z)))).map(w=>w.length>3?w.replace(/(es|s)$/,''):w).join(' ');
 const STOP=new Set('el la los las un una unos unas de del a al en con y o su mi tu se lo le que por para muy'.split(' '));
 function typos(a,b){if(Math.abs(a.length-b.length)>2)return 9;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]}
-function near(x,a){const v=plain(x);if(!v)return 0;let best=0;for(const o of[a.t,...a.al||[]]){const m=plain(o);if(!m)continue;
-    if(m===v)return 3;if(typos(v,m)<=(m.length>7?2:m.length>4?1:0))best=Math.max(best,2);else if((v.length>3&&` ${m} `.includes(` ${v} `))||(m.length>3&&` ${v} `.includes(` ${m} `)))best=Math.max(best,1)}return best}
+// diccionario general: cada grupo de sinónimos se vuelve una sola ficha
+const terms=new Map;SINO.forEach((l,i)=>l.split(',').forEach(w=>{const k=plain(w);if(k&&!terms.has(k))terms.set(k,'#'+i)}));
+const longest=[...terms.keys()].sort((a,b)=>b.length-a.length),memo=new Map;
+function canon(x){let v=memo.get(x);if(v!==undefined)return v;v=plain(x);if(!terms.has(v)&&v.length>4&&!v.includes(' ')){const c=longest.find(k=>k.length>4&&typos(k,v)<=1);if(c)v=c}
+  v=` ${v} `;for(const k of longest)if(v.includes(` ${k} `))v=v.split(` ${k} `).join(` ${terms.get(k)} `);v=v.trim();memo.set(x,v);return v}
+const inside=(a,b)=>` ${b} `.includes(` ${a} `);
+function near(x,a){const v=plain(x);if(!v)return 0;let best=0;const cv=a.ns?'':canon(x);for(const o of[a.t,...a.al||[]]){const m=plain(o);if(!m)continue;
+    if(m===v)return 3;if(typos(v,m)<=(m.length>7?2:m.length>4?1:0))best=Math.max(best,2.6);
+    if(cv&&cv===canon(o))best=Math.max(best,2.4);
+    if((v.length>3&&inside(v,m))||(m.length>3&&inside(m,v)))best=Math.max(best,1.5+Math.min(v.length,m.length)/Math.max(v.length,m.length)/2);
+    if(cv){const cm=canon(o),ok=z=>z.startsWith('#')||z.length>4;if((ok(cv)&&inside(cv,cm))||(ok(cm)&&inside(cm,cv)))best=Math.max(best,1)}}return best}
 const pickOf=(x,list)=>{let g=-1,b=0;list.forEach((a,i)=>{const n=near(x,a);if(n>b){b=n;g=i}});return g};
 const push=()=>{past.push(JSON.stringify(S));if(past.length>80)past.shift()};
-const act=f=>{push();note='';f();save();draw()};
+const act=f=>{push();note='';doubt=null;f();save();draw()};
 const pname=(t,i)=>S.pn[t][i%S.cnt[t]]||'Jugador '+(i%S.cnt[t]+1);
 const pot=r=>r.s.slice(0,r.n).reduce((a,s)=>a+(s.c?+s.p||0:0),0);
 const rpts=(i,t)=>S.rounds[i].won===t?pot(S.rounds[i])*S.mult[i]:0;
@@ -213,26 +230,26 @@ let after=null;
 // El anfitrión habla y espera a que toquen el botón
 function inter(h,lines,label,next,must){if(!S.mc&&!must)return;clearTimeout(bt);after=next||null;const b=$('big');b.innerHTML=`${S.mc?'<img src="../host-medio.webp" alt="">':''}<div class="says"><h2>${esc(h)}</h2>${lines.length>1?`<ul>${lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:`<p>${esc(lines[0])}</p>`}${label===null?'':`<button id="go" class="go1">${label||'Continuar'}</button>`}</div>`;b.className='go inter';$('go')?.focus({preventScroll:true})}
 function explain(v){snd('go');const duel=S.pn[0][v%S.cnt[0]]||S.pn[1][v%S.cnt[1]]?`Al buzzer: ${pname(0,v)} contra ${pname(1,v)}.`:`Al buzzer va el jugador ${v+1} de cada equipo.`;
-  if(v===0)inter('Ronda 1',[duel,'La respuesta más alta decide si su equipo juega o pasa.','Con tres X, el otro equipo puede robar los puntos.']);
-  else if(v===1)inter('Ronda 2',[duel,'Se juega igual que la ronda 1.','¡Pero aquí los puntos valen el doble!']);
-  else if(v===2)inter('Ronda 3',[duel,'También vale el doble.','Es la última con buzzer: ¡a sumar todo lo que puedan!']);
-  else inter('Dinero rápido',['Cinco preguntas. Pasa un jugador por equipo en cada una.','Una sola respuesta, y no vale repetir la del otro.',`¡Puntos triples! Primer turno: ${S.names[low()]}.`],window.readFast?'Continuar':'¡Empezar!',()=>{if(S.fs<0&&!window.readFast)A.fs({i:0})})}
+  if(v===0)inter('Ronda 1',[duel,'El que diga la respuesta más alta manda: su equipo juega o pasa.','Con tres X se van a la verga y el otro equipo les roba.']);
+  else if(v===1)inter('Ronda 2',[duel,'La misma huevada que la ronda 1.','¡Pero aquí vale el doble, así que despierten, carajo!']);
+  else if(v===2)inter('Ronda 3',[duel,'También vale el doble, no sean pendejos.','Es la última con buzzer. ¡Pónganle huevos!']);
+  else inter('Dinero rápido',['Cinco preguntas. Pasa un jugador por equipo en cada una.','Una sola respuesta, y no se hagan los cojudos repitiendo la del otro.',`¡Puntos triples! Primer turno: ${S.names[low()]}.`],window.readFast?'Continuar':'¡Empezar!',()=>{if(S.fs<0&&!window.readFast)A.fs({i:0})})}
 // Comentarios del anfitrión según lo que pasó. Fijos por ronda para que no cambien al redibujar
 function joke(r){const W=S.names[r.won],L=S.names[1-r.won],p=pot(r),a=total(r.won),b=total(1-r.won),
-  list=r.won!==r.ctl?[`Eso no fue un robo, fue un asalto a mano armada… de respuestas.`,`${L} puso el trabajo y ${W} se llevó el sueldo.`,`Que alguien revise los bolsillos de ${W}, por favor.`]
-  :r.x>=3?[`Tres X y aun así se llevan los puntos. ¡Eso es tener suerte!`,`${L} tuvo el robo en la mano… y se le cayó al piso.`,`Ganar así también cuenta, aunque dé un poquito de vergüenza.`]
-  :r.x===0?[`¡Ni una sola X! ¿Quién les pasó la tarjeta?`,`Limpio, limpio. Mi cocina debería estar así.`,`${W} no falló ni una. ${L}, hagan como que no vieron.`]
-  :a===b?[`¡Empatados! Esto está más apretado que mi chaleco.`]
-  :a<b?[`${W} gana la ronda, pero sigue atrás. ¡Pónganle más café!`,`Van perdiendo, pero con muchísimo estilo.`]
-  :a>b*2&&b>0?[`${L}, todavía están a tiempo de decir que solo vinieron por la comida.`,`Esto ya no es un juego, es una clase particular.`]
-  :[`${p} puntos. Con eso no se paga la luz, pero se presume toda la semana.`,`${W} sonríe. ${L} ya está buscando a quién echarle la culpa.`,`He visto cenas familiares menos peleadas que esta ronda.`];
+  list=r.won!==r.ctl?[`¡Qué robo tan hijueputa! Ni en el bus me han choreado así.`,`${L} camelló como burro y ${W} se llevó la plata. Así es la vida, cojudos.`,`Revisen los bolsillos de ${W}, que son unos choros de mierda.`]
+  :r.x>=3?[`Tres X y aun así ganan. ¡Qué suerte tan hijueputa!`,`${L} tenía el robo en la mano y la cagó. ¡Qué bestias!`,`Ganaron de puro culo, pero ganaron.`]
+  :r.x===0?[`¡Ni una puta X! ¿Quién les pasó la polla?`,`¡Qué verguiza! Limpiecito, sin una X.`,`${W} no falló ni una. ${L}, vayan nomás a servir los tragos.`]
+  :a===b?[`¡Empatados! Esto está más apretado que calzón de gordo.`]
+  :a<b?[`${W} gana la ronda, pero sigue hecho verga en el marcador.`,`Van perdiendo, pero al menos ya no dan tanta pena.`]
+  :a>b*2&&b>0?[`${L}, les están sacando la puta. Digan que solo vinieron a chupar.`,`Esto ya no es un juego, es una culeada.`]
+  :[`${p} puntos. No alcanza ni para una biela, pero algo es algo.`,`${W} se cree la verga. ${L} ya está buscando a quién putear.`,`He visto peleas de chumados más ordenadas que esta ronda.`];
   return list[(p+S.view)%list.length]}
 function endJoke(){const a=total(0),b=total(1),W=S.names[a>b?0:1],L=S.names[a>b?1:0],d=Math.abs(a-b),
-  list=a===b?[`Empate. Tanto grito para quedar igualitos.`]:d<40?[`¡Por un pelo! Casi me da algo aquí mismo.`]:[`${W} puede presumir hasta el próximo juego. ${L} lava los platos.`,`Felicidades a ${W}. ${L}, siempre les queda el postre.`];return list[(a+b)%list.length]}
+  list=a===b?[`Empate. ¡Tanta gritadera para esta huevada!`]:d<40?[`¡Por un puto pelo! Casi me cago encima.`]:[`${W} son unos cabrones. ${L} paga las bielas y lava los platos.`,`¡Bien ahí, ${W}! ${L}, a llorar a la llorería.`];return list[(a+b)%list.length]}
 const mcPic=()=>S.mc?'<img class="mc" src="../host-medio.webp" alt="">':'';
 const tally=()=>`<div class="tally">${[0,1].map(t=>`<div class="tm${t} ${total(t)>total(1-t)?'top':''}"><span>${esc(S.names[t])}</span><b>${total(t)}</b></div>`).join('')}</div>`;
 let st;
-function steal(){clearTimeout(st);st=setTimeout(()=>{const r=S.rounds[S.view];if(!r||r.x<3||r.won!==null||r.ctl===null)return;splash('tm'+(1-r.ctl),'¡A robar!',S.names[1-r.ctl],1900,'rob')},1550)}
+function steal(){clearTimeout(st);st=setTimeout(()=>{const r=S.rounds[S.view];if(!r||r.x<3||r.won!==null||r.ctl===null)return;splash('tm'+(1-r.ctl),'¡A robar, choros!',S.names[1-r.ctl],1900,'rob')},1550)}
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
 function fly(i,from){const a=$('s'+i),b=document.querySelector('.pot');if(!a||!b||calm.matches)return;const to=+b.textContent;if(to===from)return;
   const x=a.getBoundingClientRect(),y=b.getBoundingClientRect(),e=document.createElement('div');e.className='fly';e.textContent='+'+(to-from);document.body.append(e);b.textContent=from;
@@ -279,7 +296,7 @@ function winView(r){const m=S.mult[S.view],p=pot(r);
   <div class="row">${btn('sc1','score','Ver puntaje')}${btn('next','adv','Continuar','go1',S.view+1)}</div></main>`}
 
 function midView(r){const N=S.names,f=r.fo,P=t=>pname(t,S.view+f.k),two=(a,l)=>`<div class="row">${[0,1].map(t=>btn('c'+t,a,l(t),'go1 tm'+t,t)).join('')}</div>`;
-  const turn=(t,over,name,sub)=>{const key=[S.view,t,name,over].join(),on=key!==seen;seen=key;return`${ring()}<div class="who ${on?'in':''}"><p>${over}</p><b>${esc(name)}</b>${sub}</div><button class="go1 say" id="say" data-a="say">Escribir<br>respuesta</button>`};
+  const turn=(t,over,name,sub)=>{const key=[S.view,t,name,over].join(),on=key!==seen;seen=key;return`${ring()}<div class="who ${on?'in':''}"><p>${over}</p><b>${esc(name)}</b>${sub}</div>`};
   if(r.won!==null)return`<div class="who"><p>${hold?'¡Ronda para '+esc(N[r.won])+'!':'Estas respuestas ya no suman'}</p></div>`;
   if(facing(r)){
     if(f.skip)return`<div class="who"><p class="face">¿Quién juega?</p>${two('ctl',t=>esc(N[t]))}</div>`;
@@ -319,7 +336,7 @@ function endView(){const a=total(0),b=total(1);
 function draw(){supply();const id=document.activeElement?.id,r=S.rounds[S.view];
   $('app').innerHTML=(S.view<0?'':`<header>${btn('home','tab','Menú','',-1)}<span></span><button id="undo" data-a="undo" ${past.length?'':'disabled'}>Deshacer</button>${btn('set','set','Ajustes')}${btn('score','score','Puntaje','gold')}</header>`)
   +(S.view===-2?setupView():S.view<0?homeView():r?(r.step==='intro'?introView(r):r.won!==null&&!hold&&!r.look?winView(r):roundView(r)):S.view===S.rounds.length?fastView():endView());
-  if(id&&$(id)&&$(id)!==document.activeElement)$(id).focus({preventScroll:true})}
+  const M=document.querySelector('main.play');if(M)M.insertAdjacentHTML('beforeend',asker());document.body.classList.toggle('typed',!!$('af'));if(id&&$(id)&&$(id)!==document.activeElement){$(id).focus({preventScroll:true});if(id==='sy')$(id).setSelectionRange(typing.length,typing.length)}}
 
 let submit=null;
 const ringTx=()=>late?'¡Ya!':clock?left:S.secs,ringP=()=>late?0:clock?left/S.secs:1;
@@ -327,13 +344,25 @@ const ring=()=>`<button id="clk" class="ring ${late?'late':''} ${clock&&left<=5?
 function paint(){const b=$('clk');if(!b)return;const f=document.activeElement===b;b.outerHTML=ring();if(f)$('clk').focus();$('x')?.classList.toggle('call',late)}
 function sheet(html,f){$('dlg').className='';$('dlg').innerHTML=`<form>${html}</form>`;submit=f;$('dlg').showModal()}
 const val=i=>$(i).value.trim();
-function say(){const r=S.rounds[S.view];sheet(`<h2>¿Qué respondió?</h2><p>${esc(r.q)}</p><label>Respuesta<input id="sy" required maxlength="60" autocomplete="off" enterkeyhint="done"></label><div class="bar"><button type="button" data-a="close">Cancelar</button><button class="main">Ver si está</button></div>`,()=>{const v=val('sy');setTimeout(()=>judge(v))})}
+// Casilla para escribir, siempre abajo. Si la respuesta no está, el mismo lugar pregunta qué hacer
+let typing='',doubt=null;const touch=matchMedia('(pointer:coarse)').matches;
+function asker(){const r=S.rounds[S.view];let go=false;if(r)go=r.won===null&&!hold&&(!facing(r)||r.fo.skip||(r.fo.who!==null&&r.fo.win===null));else go=S.view===S.rounds.length&&S.fs>=0&&!!turnF();if(!go)return'';
+  if(doubt)return`<div class="ask no" role="alert"><p><b>${esc(doubt.v)}</b> ${doubt.rep?'¡ya la dijeron, cojudo! Que diga otra.':doubt.open?'ya está en el tablero.':'no está en el tablero.'}</p>${doubt.rep?'':`<button id="mis" class="none" data-a="miss">Marcar X</button>`}${doubt.open||doubt.rep?'':'<button id="pk" data-a="peek">Sí vale, es otra forma de decirlo</button>'}<button id="rt" class="main" data-a="retype">Escribir otra</button></div>`;
+  return`<form class="ask" id="af"><input id="sy" maxlength="60" autocomplete="off" autocapitalize="sentences" enterkeyhint="done" aria-label="Respuesta del jugador" placeholder="Escribe lo que dijo" value="${esc(typing)}"><button class="go1">Va</button>${r?'':'<button type="button" id="nada" data-a="pass">No dijo nada</button>'}</form>`}
 function judge(v){const r=S.rounds[S.view],list=r.s.slice(0,r.n),shut=pickOf(v,list.map(s=>s.on?{t:'',al:[]}:s)),shown=pickOf(v,list.map(s=>s.on?s:{t:'',al:[]}));
   if(shut>=0&&(shown<0||near(v,list[shut])>=near(v,list[shown]))){open(shut,list[shut].t,list[shut].p);return}
-  sheet(`<h2>${esc(v)}</h2><p>${shown>=0?'Esa respuesta ya está en el tablero.':'No la encontré en el tablero.'}</p><div class="pick"><button type="button" class="none" data-a="miss">Marcar X</button>${shown>=0?'':'<button type="button" data-a="peek"><span>Es parecida a una: revisar con ojos cerrados</span></button>'}<button type="button" autofocus data-a="say"><span>Escribir otra vez</span></button></div>`,null);found=v}
+  doubt={v,open:shown>=0};draw()}
+function told(v){const n=turnF(),c=S.f5[n.k]?.a||[],o=S.fast[1-n.t][n.k],mine=pickOf(v,c);
+  if(o.t&&((norm(v)&&norm(v)===norm(o.t))||(mine>=0&&mine===pickOf(o.t,c)))){doubt={v,rep:true};snd('no');draw();return}
+  stop();act(()=>S.fast[n.t][n.k]={t:v,p:null,on:false,d:true})}
 // Si el anfitrión cree que vale, los concursantes cierran los ojos y él elige cuál es
-function peek(){const v=found;inter('¡Ojos cerrados!',['Concursantes, cierren los ojos. El anfitrión va a revisar la tarjeta.'],'Ver la tarjeta',()=>{const r=S.rounds[S.view];
-  sheet(`<h2>${esc(v)}</h2><p>¿Cuál es la misma? Al elegir, avisa que ya pueden mirar.</p><div class="pick">${r.s.slice(0,r.n).map((s,i)=>s.on?'':`<button type="button" data-a="same" data-i="${i}"><span>${esc(s.t)}</span><b>${s.p}</b></button>`).join('')}</div><button type="button" class="none" data-a="miss">Ninguna: marcar X</button>`,null)},true)}
+function peek(){const v=doubt.v;inter('¡Cierren los ojos, carajo!',['El anfitrión va a ver las respuestas. ¡Y no se hagan los vivos!'],'Ver las respuestas',()=>{const r=S.rounds[S.view];
+  sheet(`<h2>${esc(v)}</h2><p>¿Cuál es la misma huevada? La app la va a recordar.</p><div class="pick">${r.s.slice(0,r.n).map((s,i)=>s.on?'':`<button type="button" data-a="same" data-i="${i}"><span>${esc(s.t)}</span><b>${s.p}</b></button>`).join('')}</div><button type="button" class="none" data-a="miss">Ninguna: marcar X</button>`,null)},true)}
+addEventListener('submit',e=>{if(e.target.id!=='af')return;e.preventDefault();const v=$('sy').value.trim();if(!v){$('sy').focus();return}typing='';if(touch)$('sy').blur();S.rounds[S.view]?judge(v):told(v);if(!touch)$('sy')?.focus({preventScroll:true})});
+addEventListener('input',e=>{if(e.target.id==='sy')typing=e.target.value});
+// con el teclado del iPad abierto, el tablero se encoge para que no lo tape
+const vv=window.visualViewport;function fitKeys(){if(!vv)return;const k=innerHeight-vv.height>150&&document.activeElement?.id==='sy';document.body.classList.toggle('keys',k);$('app').style.height=k?vv.height+'px':'';if(k)scrollTo(0,0)}
+vv?.addEventListener('resize',fitKeys);vv?.addEventListener('scroll',fitKeys);addEventListener('focusout',()=>setTimeout(fitKeys,50));
 function askSlot(i){const s=S.rounds[S.view].s[i];sheet(`<h2>Respuesta ${i+1}</h2><label>Respuesta<input id="dt" required maxlength="60" enterkeyhint="next" autocapitalize="sentences" autocomplete="off" value="${esc(s.t)}"></label>
   <label>Puntos<input id="dp" required type="number" inputmode="numeric" min="0" max="100" value="${s.p??''}"></label>${S.mult[S.view]>1?'<p class="tip">Pon el número de la tarjeta. La app lo duplica sola al cerrar la ronda.</p>':''}
   <div class="bar"><button type="button" data-a="close">Cancelar</button>${s.on?`<button type="button" data-a="hide" data-i="${i}">Tapar</button>`:''}<button class="main">${s.on?'Guardar':'Mostrar'}</button></div>`,()=>open(i,val('dt'),+val('dp')))}
@@ -365,12 +394,12 @@ const A={
   undo(){if(!past.length)return;stop();unhold();clearTimeout(st);hush();S=JSON.parse(past.pop());note='';save();draw()},
   tab(d){stop();unhold();if($('dlg').open)$('dlg').close();act(()=>S.view=+d.i);if(S.view===S.rounds.length+1&&total(0)!==total(1))snd('win')},
   onward(){const go=over();$('dlg').close();if(go)A.adv({i:S.view+1})},
-  adv(d){const v=+d.i,R=S.rounds.length;if(v<=R){A.tab(d);explain(v)}else if(S.mc)inter('Y el resultado es…',['¡Redoble de tambores!'],'¡Revelar!',()=>A.tab(d));else A.tab(d)},
-  play(){const nu=!inGame();act(()=>{const i=S.rounds.findIndex(r=>r.won===null);S.view=i<0?S.rounds.length:i});if(nu){snd('go');inter('¡Bienvenidos!',[S.names.join(' contra ')],'Continuar',()=>explain(0))}},
+  adv(d){const v=+d.i,R=S.rounds.length;if(v<=R){A.tab(d);explain(v)}else if(S.mc)inter('Y el resultado es…',['Alguien se va a ir llorando a la casa.'],'¡Revelar!',()=>A.tab(d));else A.tab(d)},
+  play(){const nu=!inGame();act(()=>{const i=S.rounds.findIndex(r=>r.won===null);S.view=i<0?S.rounds.length:i});if(nu){snd('go');inter('¡Bienvenidos, cabrones!',[S.names.join(' contra ')],'Continuar',()=>explain(0))}},
   begin(){act(()=>S.rounds[S.view].step='board')},score:scores,
-  fs(d){stop();act(()=>S.fs=+d.i)},ans(d){askAns(+d.t,+d.i)},blank(d){$('dlg').close();stop();act(()=>S.fast[d.t][d.i]={t:'',p:null,on:false,d:true})},
-  slot(d){if(hold)return;const q=S.rounds[S.view];if(facing(q)&&!q.fo.skip&&(q.fo.who===null||q.fo.win!==null)){if(!calm.matches)document.querySelector('.who').animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:350});return}const s=S.rounds[S.view].s[d.i];say()},
-  edit(){},say(){if($('dlg').open)$('dlg').close();say()},miss(){$('dlg').close();strike()},peek(){$('dlg').close();peek()},same(d){$('dlg').close();const s=S.rounds[S.view].s[d.i];open(+d.i,s.t,s.p)},
+  fs(d){stop();act(()=>S.fs=+d.i)},ans(d){S.fast[d.t][d.i].d?askAns(+d.t,+d.i):$('sy')?.focus()},blank(d){$('dlg').close();stop();act(()=>S.fast[d.t][d.i]={t:'',p:null,on:false,d:true})},
+  slot(d){if(hold)return;const q=S.rounds[S.view];if(facing(q)&&!q.fo.skip&&(q.fo.who===null||q.fo.win!==null)){if(!calm.matches)document.querySelector('.who').animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:350});return}const s=S.rounds[S.view].s[d.i];$('sy')?.focus()},
+  edit(){},retype(){doubt=null;draw();$('sy')?.focus()},miss(){doubt=null;if($('dlg').open)$('dlg').close();strike()},peek(){peek()},same(d){const r=S.rounds[S.view],s=r.s[d.i],v=doubt?.v;doubt=null;$('dlg').close();learn(r.q,s,v);open(+d.i,s.t,s.p)},pass(){stop();typing='';const n=turnF();act(()=>S.fast[n.t][n.k]={t:'',p:null,on:false,d:true})},
   other(){act(()=>{const r=S.rounds[S.view];r.fo=face0();deal(S.view)})},
   hide(d){$('dlg').close();act(()=>Object.assign(S.rounds[S.view].s[d.i],{on:false,c:false}));if(facing(S.rounds[S.view])){S.rounds[S.view].fo.skip=true;save();draw()}},
   x:strike,
@@ -389,7 +418,7 @@ const A={
   reviewF,fdel(d){found=grabF();found.qs[d.t].a.splice(+d.i,1);reviewF()},fadd(d){found=grabF();found.qs[d.t].a.push({t:'',p:''});reviewF()},
   review,rdel(d){found=grab();found.a.splice(+d.i,1);review()},radd(){found=grab();found.a.push({t:'',p:''});review()},
   photo(d){want=+d.i||0;shut()},
-  pick(d){$('dlg').close();score(+d.t,+d.i,+d.p)},
+  pick(d){$('dlg').close();const c=S.f5[d.i]?.a.find(a=>a.p===+d.p);if(c&&+d.p)learn(S.f5[d.i].q,c,S.fast[d.t][d.i].t);score(+d.t,+d.i,+d.p)},
   reuse(){used={r:[],f:[]};try{localStorage.removeItem(KEY+'-usadas')}catch{}$('uq').textContent='Listo: todas las preguntas pueden volver a salir.'},
   setup(){act(()=>S.view=-2)},
   people(){sheet(`<h2>Jugadores</h2><p>En orden de turno. El primero es el capitán.</p><div class="ppl">${[0,1].map(t=>`<div><b>${esc(S.names[t])}</b>${Array.from({length:S.cnt[t]},(_,i)=>`<input id="j${t}${i}" maxlength="14" autocomplete="off" aria-label="Jugador ${i+1} de ${esc(S.names[t])}" placeholder="Jugador ${i+1}" value="${esc(S.pn[t][i]||'')}">`).join('')}</div>`).join('')}</div><div class="bar"><button type="button" data-a="close">Cancelar</button><button class="main">Guardar</button></div>`,()=>act(()=>S.pn=[0,1].map(t=>Array.from({length:S.cnt[t]},(_,i)=>val('j'+t+i)))))},
@@ -404,7 +433,7 @@ $('big').addEventListener('click',e=>{const b=$('big');if(b.classList.contains('
 addEventListener('focusin',()=>typed=null);
 $('app').addEventListener('input',e=>{const d=e.target.dataset;if(d.name===undefined)return;if(typed!==e.target.id){push();typed=e.target.id;if($('undo'))$('undo').disabled=false}
   if(d.name!==undefined){S.names[d.name]=e.target.value.trim()||['Equipo A','Equipo B'][d.name];save();return}});
-$('app').addEventListener('keydown',e=>{if(e.key!=='Enter'||e.target.tagName!=='INPUT')return;e.preventDefault();
+$('app').addEventListener('keydown',e=>{if(e.key!=='Enter'||e.target.dataset.name===undefined)return;e.preventDefault();
   if(e.target.dataset.name!==undefined)e.target.id==='h0'?$('h1').focus():e.target.blur()});
 
 let found=null;

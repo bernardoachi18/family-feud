@@ -1,0 +1,227 @@
+celular, cel, telefono, telefono celular, movil, smartphone, fono, aparato, iphone
+plata, dinero, billete, billetes, efectivo, money, cash, lana, biyuyo, billullo, fajo
+cerveza, biela, bielas, chela, fria, friita, helada, pilsener, pilsen, una fria, cervecita, bielita
+trago, licor, alcohol, copa, traguito, bebida alcoholica, guaro, aguardiente
+carro, auto, vehiculo, automovil, coche, camioneta, nave
+bus, colectivo, autobus, buseta, camion, micro, bus urbano
+television, tele, televisor, tv, la tele, pantalla de tv
+internet, wifi, la red, megas, datos
+ladron, ratero, choro, delincuente, asaltante, rata, malandro, pillo, ladrones, chapas falsos
+policia, chapa, tombo, policias, paco
+niño, guagua, chico, hijito, pelado, guambra, nene, criatura, wawa
+bebe, recien nacido, bebito
+mama, madre, mami, mamita, viejita, ma
+papa padre, papi, papito, taita, viejo papa, mi viejo
+abuela, abuelita, mamita grande, abue, nona
+abuelo, abuelito, papito grande
+hermano, ñaño, brother, bro
+novio, enamorado, pelado novio, pareja, peor es nada, novia, enamorada
+casarse, matrimonio, boda, casorio, matri, casar, bodas
+amigo, pana, llave, yunta, compinche, broder, amigos
+trabajar, camello, camellar, trabajo, chamba, chambear, pega laboral, laburo
+dormir, siesta, descansar, echarse, acostarse, pegar una pestaña, ruquear, ruco, dormirse, descanso
+comer, tragar, almorzar, merendar, jamar, papear, comida, alimentos, alimento, viveres
+llorar, lagrimas, chillar, lloriquear, ponerse a llorar
+gritar, griteria, pegar gritos, alaridos, chillido, vociferar
+correr, salir corriendo, salir volando, salir soplado, huir, escapar, pegarse la carrera
+hablar, conversar, charlar, platicar, dialogar, parlotear
+chismear, chisme, chismes, sapear, rumores, criticar a otros, cotillear, chismorrear
+pelear, pelea, bronca, discutir, golpes, puñetes, pleito, trompones, discusion, pelearse
+robar, robo, robos, asalto, asaltos, hurto, delincuencia, inseguridad
+bañarse, ducharse, ducha, baño de agua, darse un baño, bañarte
+baño, servicio higienico, inodoro, excusado, wc, sshh, retrete
+orinar, pipi, hacer pipi, mear, hacer del uno, orina
+rezar, orar, persignarse, encomendarse, oracion, oraciones, plegaria, pedir a dios
+iglesia, templo, misa, capilla, ir a la iglesia
+virgen, virgencita, virgen maria
+limpiar, asear, hacer limpieza, arreglar, ordenar, recoger, barrer, trapear, aseo, limpieza
+cocinar, preparar comida, guisar, hacer comida, cocina casera
+enfermo, enfermedad, mal de salud, malito de salud, indispuesto, estoy mal
+medico, doctor, doctora, galeno
+pastilla, pastillas, medicina, medicinas, remedio, remedios, medicamento, tabletas, pepas, paracetamol, finalin
+hospital, clinica, iess, seguro, dispensario, subcentro
+colegio, escuela, institucion educativa, plantel, unidad educativa
+profesor, maestro, profe, docente, licen, teacher
+deberes, tarea, tareas, deber
+cuaderno, libreta, cuadernos
+lapiz, esfero, boligrafo, pluma, lapicero, esferografico
+chompa, chaqueta, saco, abrigo, sueter, buzo, casaca, sweater, hoodie
+pantalon, jean, jeans, pantalones, calentador
+zapatos, zapato, calzado, tenis zapatos, zapatillas
+medias, calcetines, media, calcetin
+gorra, gorro, cachucha
+sombrero, sombreros
+paraguas, sombrilla, parasol
+gafas, lentes, anteojos
+labial, pintalabios, lapiz labial, lipstick, brillo labial, rouge
+cartera, bolso, bolsa de mano
+billetera, monedero, chauchera
+llanta, neumatico, rueda, llantas, ruedas
+pelota, balon, bola, esferico
+futbol, pelota de futbol, indor, peloteo, pichanga, jugar pelota, fulbito, partido
+arbitro, el referi, juez, soplapitos, arbitraje
+entrenador, tecnico, dt, director tecnico, profe tecnico
+pan, pancito, panes
+gaseosa, cola, soda, refresco, coca, coca cola, sprite, fanta
+jugo, zumo, juguito, jugos
+agua, agüita simple, botella de agua, h2o
+cafe, cafecito, tinto, un cafe
+leche, lechita
+huevo, huevos, huevito
+queso, quesito, quesillo
+arroz, arrocito
+carne, res, lomo, bistec, carnita, filete
+pollo, pollito, presa
+chancho, cerdo, puerco
+pescado, corvina, pez, albacora, pescadito
+camaron, camarones, camaroncito
+papas, papa tuberculo, patata, patatas
+papitas, snacks, ruffles, doritos, cachitos, papas de funda, chifles de funda
+platano, verde, platano verde
+guineo, banano, banana, guineos
+maduro, platano maduro, maduros, maduro frito
+choclo, mazorca, elote
+frejol, frejoles, porotos, poroto, frijol, frijoles, fréjoles
+lenteja, lentejas, menestra de lenteja
+pastel, torta, bizcocho, keke, queque
+caramelo, caramelos, dulces, golosina, golosinas, confites, dulce
+chicle, chicles, goma de mascar
+helado, helados, heladito
+salsa de tomate, ketchup, catsup
+aji, ajicito, picante, salsa picante
+sal, salcita
+limon, limones, limoncito
+frutilla, fresa, frutillas, fresas
+frio, helada temperatura, hace frio, congelado, friaso
+calor, bochorno, hace calor, calorazo, sofoco, abochar
+lluvia, llover, llueve, aguacero, llovia, esta lloviendo, diluvio, chaparron, garua
+mosquito, zancudo, mosco, mosquitos, zancudos, moscos
+culebra, serpiente, vibora, culebras, serpientes
+raton, rata animal, ratones, pericote
+perro, perrito, can, perros, cachorro, canino
+gato, gatito, michi, minino, gatos
+gallina, gallinas, pollos vivos
+burro, asno, mula
+vaca, vacas, ganado, reses, ternero
+musica, canciones, cancion, temas, melodia, tema musical
+volumen, bulla, ruido, escandalo, alboroto, relajo, ruidos
+bailar, baile, bailes, danzar, mover el esqueleto, pegarse un baile
+fiesta, farra, reventon, parranda, rumba, pachanga, fiestas, joda, vacile
+borracho, borrachos, chumado, jumo, pluto, bebido, ebrio, mareado, tomado
+emborracharse, chumarse, jalarse, pegarse la borrachera, borrachera, se chuma
+tomar, beber, chupar, libar, tomarse unas, pegarse unos tragos
+fumar, cigarrillo, tabaco, cigarrillos, tabacos, cigarro, vapear
+trafico, trancon, congestion, embotellamiento, tranca, traficazo
+choque, accidente, accidente de transito, estrellamiento, colision
+taxi, uber, cabify, indrive, didi, taxista
+avion, aeroplano, vuelo
+maleta, maletas, equipaje, valija
+viajar, viaje, irse de viaje, turistear, pasear, paseo, salir de viaje
+playa, mar, la playita, costa playera, playas
+piscina, pileta, alberca
+rio, rios, riachuelo
+casa, hogar, vivienda, departamento, depa, domicilio
+cuarto, dormitorio, habitacion, pieza
+colchon, cama
+puerta, porton
+luz, electricidad, energia, corriente, energia electrica, planilla de luz, empresa electrica
+foco, bombilla, foco electrico
+arriendo, alquiler, renta, la renta
+impuestos, tributos, sri, impuesto, predios
+deuda, deudas, debito, lo que debo, pagar deudas, prestamos
+prestamo, credito, prestamo bancario
+sueldo, salario, quincena, aumento de sueldo, paga mensual
+rebaja, descuento, oferta, promocion, mas barato, rebajita, menos
+barato, economico, comodo
+caro, costoso, carisimo
+fila, cola de gente, filas, colas largas, turno largo
+basura, desechos, desperdicios, funda de basura
+funda, bolsa, fundas, bolsas, bolsa plastica, fundas plasticas
+computadora, compu, laptop, pc, portatil, ordenador, computador
+videojuegos, nintendo, play, playstation, xbox, jugar play, consola, juegos de video, maquinitas
+netflix, series, peliculas, ver series, streaming, pelis, pelicula, peli, maratonear
+foto, fotos, fotografia, selfie, selfies, imagen foto, fotografias
+whatsapp, wasap, guasap, wsp, chat, chatear, mensajes, mensajear, mensaje, textear
+facebook, face, feis, fb
+instagram, insta, ig
+tiktok, tik tok, tictoc, tick tock
+youtube, yutub, you tube
+regalo, obsequio, presente, regalos, detallito
+perfume, colonia, locion, fragancia
+flores, rosas, ramo de flores, flor, rosa, florcitas
+joyas, prendas, alhajas, joya, oro
+anillo, argolla, sortija, aro de matrimonio
+aretes, zarcillos, pendientes
+collar, cadena, gargantilla
+pelo, cabello, melena, corte de pelo
+barriga, panza, estomago, guata, vientre
+nalgas, trasero, rabo, pompis
+pie, pies, pata, patas humanas
+pierna, canilla, espinilla
+diente, dientes, muela, muelas
+gripe, resfriado, catarro, resfrio, constipado, gripa
+tos, tosferina
+fiebre, calentura, temperatura alta
+dolor de cabeza, migraña, jaqueca, cabeza duele
+celos, celoso
+beso, besos, besarse, chupon, besuquearse, besar, muchar
+exnovio, ex, el ex, la ex, exnovia, mi ex
+terminar, cortar relacion, romper, romper relacion
+tristeza, triste, depresion, pena, deprimido, bajoneado
+feliz, contento, alegre, felicidad, alegria, dichoso
+miedo, susto, asustado, temor, terror, panico
+mentira, engaño, mentir, falso, mentiras, cuento chino
+politico, politicos, asambleista, diputado, alcalde, asambleistas
+presidente, mandatario, el presi, primer mandatario
+jefe, patron, gerente, supervisor, jefa, duen̄o
+vecino, vecinos, veci, vecina
+tienda, tiendita, la tienda, bazar, abarrotes, tendero, tendera
+supermercado, super, supermaxi, mi comisariato, comisariato, megamaxi
+farmacia, botica, fybeca, sana sana, cruz azul
+peluqueria, barberia, salon de belleza, peluquero, peluquera, estilista, barbero
+panaderia, panadero
+restaurante, restaurant, salon comida, comedor, picanteria, hueca
+cementerio, panteon, camposanto
+velorio, funeral, entierro, velatorio, sepelio
+parque, parquecito, plaza, parques
+cine, cinemark, supercines, multicines
+gimnasio, gym, hacer ejercicio, ejercicio, entrenar, ejercitarse, ejercicios
+dieta, bajar de peso, adelgazar, estar a dieta, rebajar, perder peso
+engordar, subir de peso, gordo, gorda, gordito, gordura
+flaco, delgado, flaca, flaquito
+bonito, lindo, hermoso, guapo, bello, churro, precioso
+feo, horrible, horroroso
+correa, cinturon, correazo, cinto, fuete
+chancla, zapatilla castigo, sandalia, chancleta, chinela, zapatazo, chanclazo
+televisor plasma, plasma
+refrigeradora, refri, nevera, refrigerador, congelador
+cocina, estufa, hornilla
+microondas, micro ondas, horno microondas
+licuadora, batidora
+ventilador, aire acondicionado, aire, split, acondicionador
+esposa, mujer esposa, conyuge, señora de uno, la doña
+suegra, mama del novio
+turista, extranjero, gringo, gringos, extranjeros
+navidad, noche buena, nochebuena, 25 de diciembre
+año nuevo, fin de año, 31 de diciembre, noche vieja
+carnaval, carnavales
+semana santa, viernes santo, pascua
+sol, asoleado, solazo
+muerto, muertos, difunto, fallecido, cadaver, muerte
+mora, moras, mortiño mora
+cedula, cedula de identidad, identificacion, documento de identidad, ci
+licencia, licencia de conducir, brevete
+matricula, papeles del carro, documentos del carro, matricula del carro
+tijera, tijeras
+cuchillo, navaja, cuchillos
+escoba, escobas
+detergente, jabon de ropa, deja, ales
+jabon, jabones, jaboncillo
+papel higienico, papel de baño, papel, pañuelos, kleenex, servilletas
+toalla, toallas
+cobija, manta, frazada, colcha, edredon, cobijas
+parlante, bocina, altavoz, parlantes, amplificador, equipo de sonido, sonido
+guitarra, vihuela
+esconderse, ocultarse, no abrir la puerta, hacerse el que no esta, apagar las luces
+quejarse, reclamar, protestar, renegar, reclamo, queja, quejas, putear, insultar
+apurarse, apurate, rapido, muevete, corre, avanza, dale rapido

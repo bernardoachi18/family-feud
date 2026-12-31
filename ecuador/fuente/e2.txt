@@ -12,7 +12,7 @@ Música que escuchan los papás mientras limpian la casa|Rocolera(rocola) 24|Bal
 ¿Qué música se escucha en el bus?|Rocolera(chichera) 27|Cumbia(tecnocumbia) 21|Reguetón 19|Salsa 13|Bachata 9
 Alguien que se sube al bus a vender o pedir|Vendedor de caramelos(caramelos) 38|Cantante(rapero;musico) 21|Vendedor de cremas(medicinas) 12|Predicador(pastor) 9|Ladrón 7
 Algo molesto de viajar en bus|Va lleno(lleno;apretado) 32|Mal olor(olor) 18|Los ladrones(ladrones;robos) 17|Maneja como loco(velocidad) 14|La música alta(musica) 9
-Algo que se le dice al chofer del bus|Gracias 27|En la esquina(esquinita) 24|Pare(pare aquí;parada) 17|Abra la puerta(puerta) 13|Más despacio(despacio) 8
+Algo que se le dice al chofer del bus|Gracias 27|En la esquina(esquinita) 24|Pare(pare aquí;la parada) 17|Abra la puerta(puerta) 13|Más despacio(despacio) 8
 Algo que lleva colgado o pegado el carro de un ecuatoriano|Un rosario(rosario) 31|La Virgen(virgen;jesus) 21|Zapatitos de bebé(zapatitos) 14|Ambiental(pino) 13|Bandera de su equipo(equipo) 9
 Algo que hace un ecuatoriano en el tráfico|Pitar 41|Insultar(putear) 19|Ver el celular(celular) 14|Comprar algo(comprar) 8|Escuchar música(musica) 7
 Un equipo de fútbol ecuatoriano con mucha hinchada|Barcelona 34|Liga de Quito(liga;ldu) 18|Emelec 14|El Nacional(nacional) 7|Aucas 5|Deportivo Cuenca(cuenca) 4
